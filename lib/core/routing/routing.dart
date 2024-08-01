@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../authentication/screens/sign_in_screen.dart';
+import '../../navbar.dart';
+import '../../tabs/tab1.dart';
+import '../../tabs/tab2.dart';
+import '../../tabs/tab3.dart';
+import '../../tabs/tab4.dart';
+import '../../tabs/tab5.dart';
+import '../../wrapper.dart';
+
+final GlobalKey<NavigatorState> _rootNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'root');
+final GlobalKey<NavigatorState> _shellNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'shell');
+
+// Old code
+class AppRouter {
+  static final GoRouter router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: '/',
+    routes: <RouteBase>[
+      GoRoute(
+        path: '/',
+        builder: (BuildContext context, GoRouterState state) {
+          final args = state.extra as Map<String, dynamic>? ?? {};
+
+          final appOpen =
+              args.containsKey('appOpen') ? args['appOpen'] as bool : null;
+          return Wrapper(
+            appOpen: appOpen,
+          );
+        },
+      ),
+      GoRoute(
+        path: SignInScreen.routeName,
+        builder: (BuildContext context, GoRouterState state) =>
+            const SignInScreen(),
+      ),
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (BuildContext context, GoRouterState state, Widget child) {
+          return ScaffoldWithNavBar(child: child);
+        },
+        routes: <RouteBase>[
+          GoRoute(
+              path: Tab1.routeName,
+              builder: (BuildContext context, GoRouterState state) =>
+                  const Tab1(),
+              routes: <RouteBase>[]),
+          GoRoute(
+            path: Tab2.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                const Tab2(),
+            routes: const <RouteBase>[
+              // GoRoute(
+              //   path: ReportsIndividualReportPage.routeName,
+              //   name: ReportsIndividualReportPage.routeName,
+              //   builder: (context, state) => ReportsIndividualReportPage(
+              //     uiObjectModel: state.extra != null
+              //         ? state.extra! as ReportsIndividualReportsUiObjectModel
+              //         : ReportsIndividualReportsUiObjectModel(
+              //             reportsModel: ReportsModel(id: 1),
+              //           ),
+              //   ),
+              // ),
+            ],
+          ),
+          GoRoute(
+            path: Tab3.routeName,
+            name: Tab3.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                const Tab3(),
+            routes: const <RouteBase>[],
+          ),
+          GoRoute(
+            path: Tab4.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                const Tab4(),
+            routes: const <RouteBase>[],
+          ),
+          GoRoute(
+            path: Tab5.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                const Tab5(),
+            routes: <RouteBase>[],
+          ),
+        ],
+      ),
+    ],
+  );
+}
