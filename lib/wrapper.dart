@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'authentication/bloc/auth_cubit.dart';
 import 'authentication/bloc/auth_state.dart';
-import 'authentication/screens/landing_screen.dart';
 import 'authentication/screens/sign_in_screen.dart';
 import 'home.dart';
 

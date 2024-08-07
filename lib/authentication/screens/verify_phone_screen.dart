@@ -1,15 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
-import 'package:timer_button/timer_button.dart';
 
 import '../../tabs/tab1.dart';
-import '../../utils/theme.dart';
 import '../../utils/snackbar.dart';
+import '../../utils/theme.dart';
 import '../bloc/auth_cubit.dart';
 import '../bloc/auth_state.dart';
 
@@ -191,15 +189,15 @@ class _VerifyPhoneNumberScreenState extends State<VerifyPhoneNumberScreen> {
                       child: ElevatedButton(
                           onPressed: () {},
                           style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(
-                              Color(0xFF060606),
+                            backgroundColor: WidgetStateProperty.all<Color>(
+                              const Color(0xFF060606),
                             ),
-                            foregroundColor: MaterialStateProperty.all<Color>(
+                            foregroundColor: WidgetStateProperty.all<Color>(
                               const Color(0xFFFFFFFF),
                             ),
-                            side: MaterialStateProperty.all<BorderSide>(
+                            side: WidgetStateProperty.all<BorderSide>(
                                 const BorderSide(color: Color(0xFFA67AEB))),
-                            shape: MaterialStateProperty.all<
+                            shape: WidgetStateProperty.all<
                                 RoundedRectangleBorder>(
                               RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4.0.r),

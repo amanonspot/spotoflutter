@@ -48,7 +48,7 @@ class AppRouter {
               path: Tab1.routeName,
               builder: (BuildContext context, GoRouterState state) =>
                   const Tab1(),
-              routes: <RouteBase>[]),
+              routes: const <RouteBase>[]),
           GoRoute(
             path: Tab2.routeName,
             builder: (BuildContext context, GoRouterState state) =>
@@ -84,7 +84,7 @@ class AppRouter {
             path: Tab5.routeName,
             builder: (BuildContext context, GoRouterState state) =>
                 const Tab5(),
-            routes: <RouteBase>[],
+            routes: const <RouteBase>[],
           ),
         ],
       ),
