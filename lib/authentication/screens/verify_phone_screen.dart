@@ -129,6 +129,7 @@ class _VerifyPhoneNumberScreenState extends State<VerifyPhoneNumberScreen> {
                   setState(() {
                     otpCode = value;
                   });
+                  GoRouter.of(context).go(Tab1.routeName);
                 },
               ),
               SizedBox(
@@ -189,15 +190,15 @@ class _VerifyPhoneNumberScreenState extends State<VerifyPhoneNumberScreen> {
                       child: ElevatedButton(
                           onPressed: () {},
                           style: ButtonStyle(
-                            backgroundColor: WidgetStateProperty.all<Color>(
+                            backgroundColor: MaterialStateProperty.all<Color>(
                               const Color(0xFF060606),
                             ),
-                            foregroundColor: WidgetStateProperty.all<Color>(
+                            foregroundColor: MaterialStateProperty.all<Color>(
                               const Color(0xFFFFFFFF),
                             ),
-                            side: WidgetStateProperty.all<BorderSide>(
+                            side: MaterialStateProperty.all<BorderSide>(
                                 const BorderSide(color: Color(0xFFA67AEB))),
-                            shape: WidgetStateProperty.all<
+                            shape: MaterialStateProperty.all<
                                 RoundedRectangleBorder>(
                               RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4.0.r),

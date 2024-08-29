@@ -1,12 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spoto/details_for_you_screen.dart';
-import 'package:spoto/model/organiser_model.dart';
+import 'package:spoto/attendees/detaills%20for%20you/screens/details_for_you_screen.dart';
+import 'package:spoto/attendees/organiser/model/organiser_model.dart';
 import 'package:spoto/utils/theme.dart';
-import 'package:spoto/widgets/organiser_profile_widget.dart';
-import 'package:spoto/widgets/organiser_tabs_widget.dart';
-import 'package:spoto/widgets/organisers_social_links.dart';
+import 'package:spoto/attendees/organiser/widgets/organiser_profile_widget.dart';
+import 'package:spoto/attendees/organiser/widgets/organiser_tabs_widget.dart';
+import 'package:spoto/attendees/organiser/widgets/organisers_social_links.dart';
 
 class OrganiserPage extends StatefulWidget {
   final OrganiserModel organiserModel;

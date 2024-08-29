@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:spoto/utils/theme.dart';
-import 'package:spoto/widgets/booking_card_widget.dart';
-import 'package:spoto/widgets/ticket_look_widget.dart';
+import 'package:spoto/attendees/ticker%20successfull/widgets/booking_card_widget.dart';
+import 'package:spoto/attendees/ticker%20successfull/widgets/ticket_look_widget.dart';
 
 
 class MyTicketScreen extends StatelessWidget {

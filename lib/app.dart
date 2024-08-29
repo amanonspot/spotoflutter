@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:spoto/authentication/app_cubit.dart';
+import 'package:spoto/authentication/bloc/auth_cubit.dart';
 import 'package:spoto/core/routing/routing.dart';
 import 'package:spoto/utils/theme.dart';
-
-import 'authentication/bloc/auth_cubit.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -23,10 +23,9 @@ class _MyAppState extends State<MyApp> {
         return MultiBlocProvider(
           providers: [
             BlocProvider(create: (context) => AuthCubit()),
-            //  BlocProvider(
-            //      create: (context) =>
-            //          DeveloperBloc(developerRepository: developerRepository)),
-            //  BlocProvider(create: (context) => CardsBloc()),
+            BlocProvider(create: (context) => AppCubit()),
+          
+           
           ],
            child: MaterialApp.router(
              debugShowCheckedModeBanner: false,

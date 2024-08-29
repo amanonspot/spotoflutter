@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:spoto/widgets/artist_profile_widget.dart';
-import 'package:spoto/widgets/cards_widget.dart';
+import 'package:spoto/attendees/home/widgets/artist_profile_widget.dart';
+import 'package:spoto/attendees/home/widgets/cards_widget.dart';
 import 'package:spoto/widgets/event_card_widget.dart';
 import 'package:spoto/widgets/organizers_card_widget.dart';
 import 'package:spoto/widgets/top_event_card_widget.dart';
 
-import 'utils/theme.dart';
+import '../../../utils/theme.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});

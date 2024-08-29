@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spoto/event_detail_screen.dart';
+import 'package:spoto/attendees/Event%20Detail/screens/event_detail_screen.dart';
 import 'package:spoto/utils/theme.dart';
 
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spoto/utils/theme.dart';
-import 'package:spoto/widgets/add_card_widget.dart';
-import 'package:spoto/widgets/payment_card_widget.dart';
+import 'package:spoto/attendees/payment%20methods/widgets/add_card_widget.dart';
+import 'package:spoto/attendees/payment%20methods/widgets/payment_card_widget.dart';
 
 class SelectPaymentMethodScreen extends StatelessWidget {
   const SelectPaymentMethodScreen({super.key});

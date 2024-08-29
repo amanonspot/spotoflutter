@@ -1,8 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spoto/model/organiser_model.dart';
-import 'package:spoto/organiser_page.dart';
+import 'package:spoto/attendees/organiser/model/organiser_model.dart';
+import 'package:spoto/attendees/organiser/screens/organiser_page.dart';
 import 'package:spoto/utils/theme.dart';
 
 class AddCardWidget extends StatelessWidget {

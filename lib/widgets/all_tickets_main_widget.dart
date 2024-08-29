@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spoto/widgets/coupons_widget.dart';
-import 'package:spoto/widgets/event_details_card_widget.dart';
+import 'package:spoto/attendees/Event%20Detail/widgets/event_details_card_widget.dart';
 
 class AllTicketsMainWidget extends StatelessWidget {
   const AllTicketsMainWidget({super.key});

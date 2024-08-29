@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spoto/select_payment_method_screen.dart';
+import 'package:spoto/attendees/payment%20methods/screens/select_payment_method_screen.dart';
 import 'package:spoto/utils/theme.dart';
 
 class CouponsWidget extends StatelessWidget {
