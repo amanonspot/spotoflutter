@@ -12,14 +12,16 @@ class BookButtonWidget extends StatelessWidget {
     return SizedBox(
       height: 33.53.h,
       width: 110.w,
+       
       child: ElevatedButton(onPressed: (){
         Navigator.push(context, MaterialPageRoute(builder: (context){
           return const EventDetailPage();
         }));
       }, child: SizedBox(
         height:12.04.h ,
-        width:74.35.w 
-        ,child: Text("Book Now",style: CustomTheme.theme.textTheme.labelLarge,))),
+        width:74.35.w ,
+      
+        child: Text("Book Now",style: CustomTheme.theme.textTheme.labelLarge,))),
     );
   }
 }

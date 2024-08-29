@@ -19,7 +19,7 @@ class SavingsCornerWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Image.network('https://s3-alpha-sig.figma.com/img/1a88/ecbf/9c6ff8161befe376ff308aba8160f384?Expires=1724025600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=JFN8po90iOrTfsRANc1MVB50Smbbm1Zcalx5be-SUMvKr5rS6JPfCwpVBaDk0Sysbi-axfpnb-UvyANQF4KCqwyBxiIybOHj9MZT9A-dFpzxM5ydTnLAIopTGlMhDn5RR2U3SxqUFggz6t5jFYq3JHozwHIXV1EAIEg7Nxrw1-zjmYgK4K8OOZvFKXrYYxSyYEnv9eDLzotyA1Ea2PuTxYhCVxPpL0QpYsliPtgqNjPqZeuQTBdI5RUsxNJ1ZaKCIv3btot0gEVARCJRzfzPk5dAZGFO2KNWDljEXKHZDB29eo5i8pjjtQalybsPOyZl5Q6ZnXptDRUxCQlR8xLKIQ__',height:14.h ,width: 14.w,),
+              Image.network(height: 24.h,width:24.w ,'https://s3-alpha-sig.figma.com/img/1a88/ecbf/9c6ff8161befe376ff308aba8160f384?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=NWrZKfb9UcVo5Ufpy7gN7c1o~L588PfGJZf7vhK8BsQ94Hnd5LqTInQfUZQ7t1v10PwTRQxy5YPNIkO3rc8z7v~4bAE5n68Wuv8E~tpMVciNEq4o81BGlcxMLz3lwaY~uYhlVueqSQ3HVA~r9f41GEYa6KyEVtu-eedz9iGHs3zEYO8ZLCEmFSHEpdyyLNh1yEgJQxZ5ThH9Zj99LW~GEoQjM-cPHpUL0BndD0Lywd3AhGN8yz6tVG07SXlGD63e7YbNpelhg65g6vmsXSbT9soGdiHTu9j4MdlHfaLqcbIzssZBhnRgd9upBZAns9hNCWO14GKsiSqL5l8rt2J9VA__'),
               SizedBox(width: 10.w,),
               Text("View all coupons",style: CustomTheme.theme.textTheme.titleMedium,)
             ],

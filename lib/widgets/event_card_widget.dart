@@ -32,7 +32,7 @@ class EventCardWidget extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10.r),
             child: Image.network(
-            'https://s3-alpha-sig.figma.com/img/a444/96fa/78dda621631d0292fdb30bbd6fec3190?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=ajIyomdyGqoDwmw513B2BP~BJaOdHBjQI-YI8elnfNwL1AVlLoxMUwazQd4aLxQKMxjo7q9jlM8kP~9~5ovr-JXw3pfMSwIgfovl9njzYID9QnthY0KSZ4jj0azmwYmZe6lmeHt1KplacR7lxVAaAlt3onHC~9zEnuS5t9ztxxOVwlZtg9-n422s5--KoCw1RQgkjw8IoW5~v-t7NAokcP8CfhpQ3eI2eR-GuDxj1yxV7osF6aQL6ZekZ-4ul3y4~ny4tx403m-NaQE0HTnEB2QNwa9lNvCjxTwOBusF~BJYS5Mfbsh~f3E-BvSjX5Pko6ZuJINtNNXXZFf9G2OJPA__',
+            'https://s3-alpha-sig.figma.com/img/a444/96fa/78dda621631d0292fdb30bbd6fec3190?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=cNYFEmjtwwXbrYnsbD6SCAdTIbguESF6CxPqm~~rNs623rHdfjxOdiG4VwBk~aASxd7rQmSckLI-i-EB6w50o3gSCgXE225cJEY0EWKK6kciPdWHfcfOpHxmBB9rzrATZKY3r9e-PkSjEiHiYgRc6yNjtjHKImfqv4kNpFGpkN~wVeJGu2rrT8Ff4nws15LiTb8MAwBfj6Y4cAOxTGd5VhcUvZOy99n0Mj49T6QuhJnpX9LygCYngwAz0UenkrXyQ-G0x~ZQpB2vgNYxCjWylFZcYlx58TRHKbxGCff7xfpnnFhHXV~mzOi5jEsYQ9Ynke~mPrjpQBb79O~ykk6ANg__',
               fit: BoxFit.cover,
               height: 283.h,
               width: 266.w,

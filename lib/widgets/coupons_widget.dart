@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:spoto/select_payment_method_screen.dart';
 import 'package:spoto/utils/theme.dart';
 
 class CouponsWidget extends StatelessWidget {
@@ -56,7 +57,11 @@ class CouponsWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(4.r))
                   ),
-                  child: ElevatedButton(onPressed: (){},
+                  child: ElevatedButton(onPressed: (){
+                    Navigator.push(context,MaterialPageRoute(builder: (context){
+                      return const SelectPaymentMethodScreen();
+                    }));
+                  },
                    child: Text("Avail Now",style: CustomTheme.theme.textTheme.labelLarge,)),
                 )
               ],

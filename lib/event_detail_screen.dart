@@ -64,7 +64,7 @@ class _EventDetailPageState extends State<EventDetailPage> with SingleTickerProv
               background: Image.network(
                 height: 480.h,
                 width: 393.w,
-                'https://s3-alpha-sig.figma.com/img/9cc6/5bf4/4247de864fe4b8bde5644ac1c5901c1b?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=MUiw6xDcV88Hc1NQBwvhM-5iu9WZxD1J8cI7kqOml8oUaB4OZ2Dcf7S6FEIlO53v0adrq8Pwj6gF-Z9cIvKAlE4H2cJ4mp~nk8L9nYZKvO9ULmEHnEfQt49dra5tN-2vjjX0lxjIl7IyXmeORqZo6fntPY~Pn~jGVWAZtV38E91cyQ8i2WJ4UIbb~WtXvNVvNwz7eCX7wnGgultxxyspcF21WnJYjnMTgKv0VDrrYtpp1cyo-pVoCOb66gSg24Bb5zru-SmENghFsl6QX1NGKV35-NyMAfK05UgPYjtn7gSd8s4kJLXQl2wvPgl7mLNKTvngzOG5dQviMSx8dOkQOw__',
+                'https://s3-alpha-sig.figma.com/img/a444/96fa/78dda621631d0292fdb30bbd6fec3190?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=cNYFEmjtwwXbrYnsbD6SCAdTIbguESF6CxPqm~~rNs623rHdfjxOdiG4VwBk~aASxd7rQmSckLI-i-EB6w50o3gSCgXE225cJEY0EWKK6kciPdWHfcfOpHxmBB9rzrATZKY3r9e-PkSjEiHiYgRc6yNjtjHKImfqv4kNpFGpkN~wVeJGu2rrT8Ff4nws15LiTb8MAwBfj6Y4cAOxTGd5VhcUvZOy99n0Mj49T6QuhJnpX9LygCYngwAz0UenkrXyQ-G0x~ZQpB2vgNYxCjWylFZcYlx58TRHKbxGCff7xfpnnFhHXV~mzOi5jEsYQ9Ynke~mPrjpQBb79O~ykk6ANg__',
                 fit: BoxFit.cover,
               ),
               
