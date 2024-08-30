@@ -25,7 +25,7 @@ class GalleryWidget extends StatelessWidget {
         // ],
       ),
       clipBehavior: Clip.antiAlias, // Ensures that the image is clipped properly
-      child: Image.network(
+      child: Image.asset(
         img,
         fit: BoxFit.cover, // Ensures the image covers the entire container
       ),

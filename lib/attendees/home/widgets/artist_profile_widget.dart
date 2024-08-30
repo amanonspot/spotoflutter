@@ -21,7 +21,7 @@ class ArtistProfileWidget extends StatelessWidget {
           width: 74.w,
           child: CircleAvatar(
             radius: 74.r,
-            backgroundImage:NetworkImage(artistImage),
+            backgroundImage:AssetImage(artistImage),
           ),
         ),
         SizedBox(height: 20.h,),

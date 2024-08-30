@@ -30,7 +30,7 @@ class ShowFlowArtistWidget extends StatelessWidget {
               width: 44.w,
               child: CircleAvatar(
                 radius: 44.r,
-                backgroundImage: NetworkImage(img),
+                backgroundImage: AssetImage(img),
               ),
             ),
             Text(name,style:CustomTheme.theme.textTheme.labelMedium!.copyWith(color: Colors.black))

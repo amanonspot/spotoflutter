@@ -42,7 +42,7 @@ class AddCardWidget extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(4.r)),
                 border: Border.all(width: 1.w,color: const Color.fromRGBO(208,208, 208, 1))
               ),
-              child: Image.network(image,fit: BoxFit.cover,)),
+              child: Image.asset(image,fit: BoxFit.cover,)),
         
               
                   Text(title,style: CustomTheme.theme.textTheme.headlineLarge,),

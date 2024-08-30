@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class TermsAndConditionsWidget extends StatelessWidget {
   const TermsAndConditionsWidget({super.key});
 
@@ -9,59 +10,60 @@ class TermsAndConditionsWidget extends StatelessWidget {
       height: 170.h,
       width: 341.w,
       decoration: BoxDecoration(
-        color:  const Color.fromRGBO(20, 20, 20, 1),
-        borderRadius: BorderRadius.all(Radius.circular(10.r))
+        color: const Color.fromRGBO(20, 20, 20, 1),
+        borderRadius: BorderRadius.all(Radius.circular(10.r)),
       ),
-      
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-             const  Icon(Icons.play_arrow,color: Color.fromRGBO(166, 122, 235, 1),size: 10,),
-             Container(
-              width: 287.w,
-              height: 44.h,
-              margin: EdgeInsets.symmetric(horizontal: 10.w),
-              child: const Text("Join us for an electrifying night of beats and more rhythms at our college DJ evening.",style: 
-              TextStyle(color: Color.fromRGBO(166, 166, 166, 1)),),
-             )
-            ],
+          _buildTermsRow(
+            icon: Icons.play_arrow,
+            text:
+                "Join us for an electrifying night of beats and more rhythms at our college DJ evening.",
           ),
-           Row(
-      
-            children: [
-             const  Icon(Icons.play_arrow,color: Color.fromRGBO(166, 122, 235, 1),size: 10,),
-             Container(
-              width: 287.w,
-              height: 44.h,
-              margin: EdgeInsets.only(left: 10.w),
-              child: const Text("Join us for an electrifying night of beats and more rhythms at our college DJ evening.",style: 
-              TextStyle(color: Color.fromRGBO(166, 166, 166, 1)),),
-             )
-            ],
+          _buildTermsRow(
+            icon: Icons.play_arrow,
+            text:
+                "Join us for an electrifying night of beats and more rhythms at our college DJ evening.",
           ),
-           Row(
-          
-            children: [
-             const  Icon(Icons.play_arrow,color: Color.fromRGBO(166, 122, 235, 1),size: 10,),
-             Container(
-              width: 287.w,
-              height: 44.h,
-              margin: EdgeInsets.only(left: 10.w),
-              child: const Text("Join us for an electrifying night of beats and more rhythms at our college DJ evening.",style: 
-              TextStyle(color: Color.fromRGBO(166, 166, 166, 1)),),
-             )
-            ],
+          _buildTermsRow(
+            icon: Icons.play_arrow,
+            text:
+                "Join us for an electrifying night of beats and more rhythms at our college DJ evening.",
           ),
           Center(
-            child: Text("Read all T&C",style: TextStyle(
-                        color: const Color.fromRGBO(250, 35, 59, 1),
-                        fontSize: 12.0.sp,
-                        fontWeight: FontWeight.w300,
-                      ),),
-          )
+            child: Text(
+              "Read all T&C",
+              style: TextStyle(
+                color: const Color.fromRGBO(250, 35, 59, 1),
+                fontSize: 12.0.sp,
+                fontWeight: FontWeight.w300,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTermsRow({required IconData icon, required String text}) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 10.w),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            icon,
+            color: const Color.fromRGBO(166, 122, 235, 1),
+            size: 10.w, // Use ScreenUtil to adjust icon size
+          ),
+          SizedBox(width: 10.w), // Spacing between icon and text
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(color: const Color.fromRGBO(166, 166, 166, 1),fontSize: 12.sp),
+            ),
+          ),
         ],
       ),
     );

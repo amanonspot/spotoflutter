@@ -13,7 +13,7 @@ class RateButtonWidget extends StatefulWidget {
 class _RateButtonWidgetState extends State<RateButtonWidget> {
   @override
   Widget build(BuildContext context) {
-     final GlobalKey key = GlobalKey<FormState>();
+    final GlobalKey key = GlobalKey<FormState>();
     return SizedBox(
       height: 33.53.h,
       width: 110.w,
@@ -25,7 +25,7 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
               context: context,
               builder: (context) {
                 int selectedIndex = -1; // Initialize selectedIndex
-        
+
                 return SingleChildScrollView(
                   child: StatefulBuilder(
                     builder: (BuildContext context, StateSetter setState) {
@@ -37,38 +37,46 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
                                   topRight: Radius.circular(10.r),
                                   bottomLeft: Radius.circular(0.r),
                                   bottomRight: Radius.circular(0.r))),
-                          padding:  EdgeInsets.symmetric(horizontal: 16.0.w),
+                          padding: EdgeInsets.symmetric(horizontal: 16.0.w),
                           height: 564.h,
                           child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
+                                SizedBox(
+                                  height: 15.h,
+                                ),
                                 Center(
                                   child: CircleAvatar(
-                                    radius: 58.r,
+                                    radius: 30.r,
                                   ),
+                                ),
+                                SizedBox(
+                                  height: 10.h,
                                 ),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
                                       'Rate your experience with ',
-                                      style:
-                                          CustomTheme.theme.textTheme.titleMedium,
+                                      style: CustomTheme
+                                          .theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       'IKYC Club',
-                                      style:
-                                          CustomTheme.theme.textTheme.displayLarge,
+                                      style: CustomTheme
+                                          .theme.textTheme.titleMedium!
+                                          .copyWith(
+                                              fontWeight: FontWeight.w700),
                                     ),
                                   ],
                                 ),
                                 SizedBox(height: 10.0.h),
-                               
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
                                   children: List.generate(5, (index) {
                                     return IconButton(
+                                      padding: EdgeInsets.zero,
                                       onPressed: () {
                                         setState(() {
                                           if (index == selectedIndex) {
@@ -82,7 +90,7 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
                                         index <= selectedIndex
                                             ? Icons.star
                                             : Icons.star_border,
-                                        size: 32.w,
+                                        size: 22.w,
                                         color: Colors.amber,
                                       ),
                                     );
@@ -91,15 +99,19 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
                                 Center(
                                   child: Text(
                                     'Great what did you like the  most?',
-                                    style: CustomTheme.theme.textTheme.headlineMedium,
+                                    style: CustomTheme
+                                        .theme.textTheme.headlineMedium,
                                   ),
+                                ),
+                                SizedBox(
+                                  height: 20.h,
                                 ),
                                 Center(
                                   child: Wrap(
                                     spacing: 2.0.w,
-                                                            
-                                    runSpacing:
-                                        15.0.h, // Vertical spacing between cards
+
+                                    runSpacing: 15.0
+                                        .h, // Vertical spacing between cards
                                     children: const [
                                       ExperienceCardWidget(title: 'Food'),
                                       ExperienceCardWidget(title: 'Price'),
@@ -111,45 +123,60 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
                                     ],
                                   ),
                                 ),
-                                SizedBox(height: 20.h,),
-                                 Text('Add Custom keyword',style: CustomTheme.theme.textTheme.headlineLarge,),
-                                SizedBox(height: 10.h,),
+                                SizedBox(
+                                  height: 20.h,
+                                ),
+                                Text(
+                                  'Add Custom keyword',
+                                  style:
+                                      CustomTheme.theme.textTheme.headlineLarge,
+                                ),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
                                 Form(
-                  key: key,
-                  child: Container(
-                    height: 44.h,
-                    width: 345.w,
-                    decoration:  BoxDecoration(
-                      color: const Color.fromRGBO(55, 55,55,1),
-                      borderRadius: BorderRadius.all(Radius.circular(10.r))
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: TextFormField(
-                        
-                        style: CustomTheme.theme.textTheme.displayMedium!.copyWith(decoration: TextDecoration.none),
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'Type coupon code here',
-                          hintStyle: CustomTheme.theme.textTheme.displayMedium
-                        ),
-                      ),
-                    ),
-                  )),
+                                    key: key,
+                                    child: Container(
+                                      height: 44.h,
+                                      width: 345.w,
+                                      decoration: BoxDecoration(
+                                          color: const Color.fromRGBO(
+                                              55, 55, 55, 1),
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(10.r))),
+                                      child: TextFormField(
+                                        
+                                        style: CustomTheme
+                                            .theme.textTheme.displayMedium!
+                                            .copyWith(
+                                                decoration:
+                                                    TextDecoration.none),
+                                        decoration: InputDecoration(
+                                           contentPadding: EdgeInsets.symmetric(vertical: 25.0.h, horizontal: 16.0.w),
+                                            border: InputBorder.none,
+                                            hintStyle: CustomTheme
+                                                .theme.textTheme.displayMedium),
+                                      ),
+                                    )),
                                 SizedBox(height: 20.0.h),
                                 Container(
                                   height: 50.h,
                                   width: 345.w,
-                                  decoration:  BoxDecoration(
-                                    color: const Color.fromRGBO(166, 122, 235, 1),
-                                    borderRadius: BorderRadius.all(Radius.circular(10.r))
-                                  ),
-                          
+                                  decoration: BoxDecoration(
+                                      color: const Color.fromRGBO(
+                                          166, 122, 235, 1),
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(10.r))),
                                   child: ElevatedButton(
                                     onPressed: () {
-                                      Navigator.pop(context); // Close the BottomSheet
+                                      Navigator.pop(
+                                          context); // Close the BottomSheet
                                     },
-                                    child:  Text('Submit & proceed',style: CustomTheme.theme.textTheme.displayLarge,),
+                                    child: Text(
+                                      'Submit & proceed',
+                                      style: CustomTheme
+                                          .theme.textTheme.displayLarge,
+                                    ),
                                   ),
                                 )
                               ]));
@@ -164,7 +191,9 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
             width: 74.35.w,
             child: Row(
               children: [
-                SizedBox(width: 10.w,),
+                SizedBox(
+                  width: 10.w,
+                ),
                 Text(
                   "Rate Us",
                   style: CustomTheme.theme.textTheme.labelLarge,

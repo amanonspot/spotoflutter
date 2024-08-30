@@ -3,10 +3,67 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spoto/attendees/detaills%20for%20you/screens/details_for_you_screen.dart';
 import 'package:spoto/attendees/organiser/model/organiser_model.dart';
-import 'package:spoto/utils/theme.dart';
 import 'package:spoto/attendees/organiser/widgets/organiser_profile_widget.dart';
 import 'package:spoto/attendees/organiser/widgets/organiser_tabs_widget.dart';
 import 'package:spoto/attendees/organiser/widgets/organisers_social_links.dart';
+import 'package:spoto/attendees/profile%20attendies/model/user_model.dart';
+import 'package:spoto/attendees/profile%20attendies/screens/profile_attendis_screen.dart';
+import 'package:spoto/utils/theme.dart';
+
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final double height;
+
+  const CustomAppBar({super.key, this.height = kToolbarHeight});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.black,
+      automaticallyImplyLeading: false,
+      leading: _buildIconContainer(
+        icon: Icons.menu,
+        onPressed: () {
+          Scaffold.of(context).openDrawer(); // Assuming you have a drawer to open
+        },
+      ),
+      actions: [
+        _buildIconContainer(
+          icon: Icons.person,
+          onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              return ProfileAttendisScreen(
+                userModel: UserModel('Prathap', 'Prathapnair@gmail.com', '8127456948'),
+              );
+            }));
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildIconContainer({required IconData icon, required VoidCallback onPressed}) {
+    return Container(
+      width: 36,
+      height: 36, // Ensure both icons have the same height
+      margin: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        color: const Color.fromRGBO(255, 255, 255, 0.16),
+      ),
+      child: IconButton(
+        iconSize: 24, // Ensures that both icons are the same size
+        onPressed: onPressed,
+        icon: Icon(icon),
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(height);
+}
+
 
 class OrganiserPage extends StatefulWidget {
   final OrganiserModel organiserModel;
@@ -38,30 +95,7 @@ class _OrganiserPageState extends State<OrganiserPage>{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        leading:  Container(
-                height: 30.h,
-                width: 36.w,
-                decoration: const BoxDecoration(
-                  color: Color.fromRGBO(255, 255, 255 , 0.16)
-                ),
-                child: Icon(Icons.arrow_back,color: Colors.white,size: 20.h,),
-              ),
-        actions:[
-        
-              Container(
-                height: 30.h,
-                width: 36.w,
-                decoration: const BoxDecoration(
-                  color: Color.fromRGBO(255, 255, 255 , 0.16)
-                ),
-                child: Icon(Icons.person,color: Colors.white,size: 20.h,),
-              )
-            ]
-          
-        
-      ),
+      appBar: const CustomAppBar(),
       body:
                SingleChildScrollView(
                 child: Column(

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spoto/attendees/ticker%20successfull/screens/my_ticket_screen.dart';
-import 'package:spoto/utils/theme.dart';
 import 'package:spoto/attendees/tickets/widgets/book_ticket_card_widget.dart';
 import 'package:spoto/attendees/tickets/widgets/savings_corner_widget.dart';
 import 'package:spoto/attendees/tickets/widgets/terms_and_conditions_widget.dart';
 import 'package:spoto/attendees/tickets/widgets/your_details_widget.dart';
+import 'package:spoto/utils/theme.dart';
 
 class BookTicketsScreen extends StatelessWidget {
   const BookTicketsScreen({super.key});
@@ -94,7 +94,7 @@ class BookTicketsScreen extends StatelessWidget {
                   child: const Text("Confirm Booking")),
             ),
             SizedBox(
-              height: 50.h,
+              height: 80.h,
             ),
           ],
         ),

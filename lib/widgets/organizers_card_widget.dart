@@ -32,7 +32,7 @@ class OrganizersCardWidget extends StatelessWidget {
               height: 48.h,
               width: 48.w,
               child: CircleAvatar(
-                backgroundImage: NetworkImage(clubImage),
+                backgroundImage: AssetImage(clubImage),
                 radius: 48.r,
                 
               ),

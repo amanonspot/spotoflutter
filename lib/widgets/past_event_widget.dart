@@ -42,15 +42,16 @@ class PastEventCardWidget extends StatelessWidget {
             right: 10.w,
             top: 20.h,
             child: Container(
-              height: 50.h,
-              width: 50.w,
+              height: 30.h,
+              width: 37.w,
               decoration: BoxDecoration(
                 color: Colors.grey,
                 borderRadius: BorderRadius.circular(15.r),
               ),
               child: IconButton(
+                padding: EdgeInsets.zero,
                 onPressed: () {},
-                icon: const Icon(Icons.favorite_border, color: Colors.white, size: 25,),
+                icon:  Icon(Icons.favorite_border, color: Colors.white, size: 14.sp,),
               ),
             ),
           ),
@@ -58,15 +59,16 @@ class PastEventCardWidget extends StatelessWidget {
             left: 10.w,
             top: 20.h,
             child: Container(
-              height: 50.h,
-              width: 50.w,
+              height: 30.h,
+              width: 37.w,
               decoration: BoxDecoration(
                 color: Colors.grey,
                 borderRadius: BorderRadius.circular(15.r),
               ),
               child: IconButton(
+                padding: EdgeInsets.zero,
                 onPressed: () {},
-                icon: const Icon(Icons.upload, color: Colors.white, size: 25,),
+                icon:  Icon(Icons.upload, color: Colors.white, size: 14.sp,),
               ),
             ),
           ),
