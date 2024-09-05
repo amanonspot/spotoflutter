@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import 'authentication/bloc/auth_cubit.dart';
-import 'core/routing/routing.dart';
-import 'utils/theme.dart';
+import 'package:spoto/authentication/app_cubit.dart';
+import 'package:spoto/authentication/bloc/auth_cubit.dart';
+import 'package:spoto/core/routing/routing.dart';
+import 'package:spoto/utils/theme.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -23,20 +23,19 @@ class _MyAppState extends State<MyApp> {
         return MultiBlocProvider(
           providers: [
             BlocProvider(create: (context) => AuthCubit()),
-            // BlocProvider(
-            //     create: (context) =>
-            //         DeveloperBloc(developerRepository: developerRepository)),
-            // BlocProvider(create: (context) => CardsBloc()),
+            BlocProvider(create: (context) => AppCubit()),
+          
+           
           ],
-          child: MaterialApp.router(
-            debugShowCheckedModeBanner: false,
-            routeInformationParser: AppRouter.router.routeInformationParser,
-            routerDelegate: AppRouter.router.routerDelegate,
-            routeInformationProvider: AppRouter.router.routeInformationProvider,
-            theme: CustomTheme.theme,
-          ),
+           child: MaterialApp.router(
+             debugShowCheckedModeBanner: false,
+             routeInformationParser: AppRouter.router.routeInformationParser,
+             routerDelegate: AppRouter.router.routerDelegate,
+             routeInformationProvider: AppRouter.router.routeInformationProvider,
+             theme: CustomTheme.theme,
+           ),
+         );
+      }
         );
-      },
-    );
-  }
+      }    
 }

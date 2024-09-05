@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../authentication/screens/allscreens.dart';
 import '../../authentication/screens/sign_in_screen.dart';
 import '../../navbar.dart';
 import '../../tabs/tab1.dart';
@@ -41,14 +42,14 @@ class AppRouter {
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (BuildContext context, GoRouterState state, Widget child) {
-          return ScaffoldWithNavBar(child: child);
+          return ScaffoldWithCustomNavBar(child: child);
         },
         routes: <RouteBase>[
           GoRoute(
               path: Tab1.routeName,
               builder: (BuildContext context, GoRouterState state) =>
                   const Tab1(),
-              routes: <RouteBase>[]),
+              routes: const <RouteBase>[]),
           GoRoute(
             path: Tab2.routeName,
             builder: (BuildContext context, GoRouterState state) =>
@@ -81,10 +82,19 @@ class AppRouter {
             routes: const <RouteBase>[],
           ),
           GoRoute(
-            path: Tab5.routeName,
+            path: OrganizerTab1.routeName,
             builder: (BuildContext context, GoRouterState state) =>
-                const Tab5(),
-            routes: <RouteBase>[],
+                const OrganizerTab1(),
+          ),
+          GoRoute(
+            path: OrganizerTab2.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                OrganizerTab2(),
+          ),
+          GoRoute(
+            path: OrganizerTab3.routeName,
+            builder: (BuildContext context, GoRouterState state) =>
+                OrganizerTab3(),
           ),
         ],
       ),

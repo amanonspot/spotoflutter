@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../dashboard.dart';
+import '../attendees/home/screens/dashboard.dart';
 
 class Tab1 extends StatefulWidget {
   const Tab1({super.key});

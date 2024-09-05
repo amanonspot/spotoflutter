@@ -1,115 +1,251 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import 'authentication/app_cubit.dart';
+import 'authentication/screens/allscreens.dart';
 import 'tabs/tab1.dart';
 import 'tabs/tab2.dart';
 import 'tabs/tab3.dart';
 import 'tabs/tab4.dart';
-import 'tabs/tab5.dart';
+import 'utils/theme.dart';
 
-class ScaffoldWithNavBar extends StatelessWidget {
-  const ScaffoldWithNavBar({
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+import 'authentication/app_cubit.dart';
+import 'authentication/screens/allscreens.dart';
+import 'tabs/tab1.dart';
+import 'tabs/tab2.dart';
+import 'tabs/tab3.dart';
+import 'tabs/tab4.dart';
+import 'utils/theme.dart';
+
+class ScaffoldWithCustomNavBar extends StatefulWidget {
+  const ScaffoldWithCustomNavBar({
     required this.child,
     super.key,
   });
   final Widget child;
 
   @override
+  _ScaffoldWithCustomNavBarState createState() =>
+      _ScaffoldWithCustomNavBarState();
+}
+
+class _ScaffoldWithCustomNavBarState extends State<ScaffoldWithCustomNavBar> {
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+
+    if (index == 3) {
+      // Flip between User and Organizer modes
+      context.read<AppCubit>().toggleMode();
+    } else {
+      final appMode = context.read<AppCubit>().state;
+
+      if (appMode == AppMode.user) {
+        switch (index) {
+          case 0:
+            GoRouter.of(context).go(Tab1.routeName);
+            break;
+          case 1:
+            GoRouter.of(context).go(Tab2.routeName);
+            break;
+          case 2:
+            GoRouter.of(context).go(Tab3.routeName);
+            break;
+        }
+      } else if (appMode == AppMode.organizer) {
+        switch (index) {
+          case 0:
+            GoRouter.of(context).go(OrganizerTab1.routeName);
+            break;
+          case 1:
+            GoRouter.of(context).go(OrganizerTab2.routeName);
+            break;
+          case 2:
+            GoRouter.of(context).go(OrganizerTab3.routeName);
+            break;
+        }
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final appMode = context.watch<AppCubit>().state;
+
     return Scaffold(
-      body: child,
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color(0xFFFFFFFF),
-        type: BottomNavigationBarType.fixed,
-        // elevation: 10.0,
-        // selectedLabelStyle: GoogleFonts.inter(
-        //   fontSize: 8.sp,
-        //   fontWeight: FontWeight.w700,
-        //   color: const Color(0xFF388087)
-        // ),
-        // unselectedLabelStyle: GoogleFonts.inter(
-        //   fontSize: 8.sp,
-        //   fontWeight: FontWeight.w500,
-        //   color: const Color(0xFF7E7E7E)
-        // ),
-        // selectedItemColor: const Color(0xFF388087),
-        // unselectedItemColor: const Color(0xFF7E7E7E),
-        // showUnselectedLabels: true,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.home,
+      body: Stack(
+        children: [
+          widget.child,
+          Positioned(
+            left: 8.0.w,
+            right: 8.0.w,
+            bottom: 5.0.h,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  height: 64.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF999999).withOpacity(0.8),
+                    borderRadius: BorderRadius.circular(10.0.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        spreadRadius: 2,
+                        blurRadius: 10,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding:
+                        EdgeInsets.only(right: 20.w, left: 40.w, bottom: 20.h),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(4, (index) {
+                        return GestureDetector(
+                          onTap: () => _onItemTapped(index),
+                          child: Container(
+                            height: 60.h,
+                            width: index == 3 ? 92.w : 32.w,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  width: 32.w,
+                                  height: 4.h,
+                                  decoration: BoxDecoration(
+                                    color: index == _selectedIndex
+                                        ? const Color(0xFFA67AEB)
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(20.r),
+                                        bottomRight: Radius.circular(20.r)),
+                                  ),
+                                ),
+                                _buildIconForIndex(index, appMode),
+                              ],
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.radio_button_checked,
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.image,
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            // activeIcon: SvgPicture.asset(
-            //   'assets/auth/homeicondark.svg',
-            //   height: 19.25.h,
-            //   width: 16.5.w,
-            // ),
-            icon: Icon(
-              Icons.add,
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.person,
-            ),
-            label: '',
           ),
         ],
-        currentIndex: _calculateSelectedIndex(context),
-        onTap: (int idx) => onItemTapped(idx, context),
       ),
     );
   }
 
-  static int _calculateSelectedIndex(BuildContext context) {
-    final location = GoRouterState.of(context).location;
-    if (location.startsWith(Tab1.routeName)) {
-      return 0;
-    }
-    if (location.startsWith(Tab2.routeName)) {
-      return 1;
-    }
-    if (location.startsWith(Tab3.routeName)) {
-      return 2;
-    }
-    if (location.startsWith(Tab4.routeName)) {
-      return 3;
-    }
-    if (location.startsWith(Tab5.routeName)) {
-      return 4;
-    }
-    return 0;
-  }
+  Widget _buildIconForIndex(int index, AppMode mode) {
+    bool isSelected = index == _selectedIndex;
+    String assetPath = '';
 
-  static void onItemTapped(int index, BuildContext context) {
-    switch (index) {
-      case 0:
-        GoRouter.of(context).go(Tab1.routeName);
-      case 1:
-        GoRouter.of(context).go(Tab2.routeName);
-      case 2:
-        GoRouter.of(context).go(Tab3.routeName);
-      case 3:
-        GoRouter.of(context).go(Tab4.routeName);
-      case 4:
-        GoRouter.of(context).go(Tab5.routeName);
+    if (mode == AppMode.user) {
+      switch (index) {
+        case 0:
+          assetPath = 'assets/auth/homeicon.svg';
+          break;
+        case 1:
+          assetPath = 'assets/auth/searchtabicon.svg';
+          break;
+        case 2:
+          assetPath = 'assets/auth/ticketicon.svg';
+          break;
+        case 3:
+          return Container(
+            height: 30.h,
+            width: 92.w,
+            decoration: BoxDecoration(
+              color: const Color(0xFFA67AEB),
+              borderRadius: BorderRadius.circular(4.r),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  'Create Event ',
+                  style: CustomTheme.theme.textTheme.labelLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                SvgPicture.asset(
+                  'assets/auth/createeventicon.svg',
+                  height: 6.37.h,
+                  width: 8.05.w,
+                )
+              ],
+            ),
+          );
+        default:
+          return const SizedBox();
+      }
+    } else if (mode == AppMode.organizer) {
+      switch (index) {
+        case 0:
+          assetPath = 'assets/auth/homeicon.svg';
+          break;
+        case 1:
+          assetPath = 'assets/auth/insightsicon.svg';
+          break;
+        case 2:
+          assetPath = 'assets/auth/scannericon.svg';
+          break;
+        case 3:
+          return Container(
+            height: 30.h,
+            width: 92.w,
+            decoration: BoxDecoration(
+              color: const Color(0xFFA67AEB),
+              borderRadius: BorderRadius.circular(4.r),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  'Events ',
+                  style: CustomTheme.theme.textTheme.labelLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                SvgPicture.asset(
+                  'assets/auth/createeventicon.svg',
+                  height: 6.37.h,
+                  width: 8.05.w,
+                )
+              ],
+            ),
+          );
+        default:
+          return const SizedBox();
+      }
     }
+
+    // Apply color based on selection state
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(
+        isSelected
+            ? const Color(0xFFA67AEB)
+            : const Color(0xFFE8E7E7).withOpacity(0.5),
+        BlendMode.srcIn,
+      ),
+      child: SvgPicture.asset(assetPath),
+    );
   }
 }
