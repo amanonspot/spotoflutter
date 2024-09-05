@@ -11,6 +11,7 @@ class RateButtonWidget extends StatefulWidget {
 }
 
 class _RateButtonWidgetState extends State<RateButtonWidget> {
+
   @override
   Widget build(BuildContext context) {
     final GlobalKey key = GlobalKey<FormState>();
@@ -21,170 +22,173 @@ class _RateButtonWidgetState extends State<RateButtonWidget> {
         child: ElevatedButton(
           onPressed: () {
             // Show Bottom Sheet when the button is pressed
-            showModalBottomSheet(
-              context: context,
-              builder: (context) {
-                int selectedIndex = -1; // Initialize selectedIndex
+          
+              showBottomSheet(
+                context: context,
+                builder: (context) {
+                  int selectedIndex = -1; // Initialize selectedIndex
 
-                return SingleChildScrollView(
-                  child: StatefulBuilder(
-                    builder: (BuildContext context, StateSetter setState) {
-                      return Container(
-                          decoration: BoxDecoration(
-                              color: const Color.fromRGBO(6, 6, 6, 1),
-                              borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(10.r),
-                                  topRight: Radius.circular(10.r),
-                                  bottomLeft: Radius.circular(0.r),
-                                  bottomRight: Radius.circular(0.r))),
-                          padding: EdgeInsets.symmetric(horizontal: 16.0.w),
-                          height: 564.h,
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SizedBox(
-                                  height: 15.h,
-                                ),
-                                Center(
-                                  child: CircleAvatar(
-                                    radius: 30.r,
+                  return SingleChildScrollView(
+                    child: StatefulBuilder(
+                      builder: (BuildContext context, StateSetter setState) {
+                        return Container(
+                            decoration: BoxDecoration(
+                                color: const Color.fromRGBO(6, 6, 6, 1),
+                                borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(10.r),
+                                    topRight: Radius.circular(10.r),
+                                    bottomLeft: Radius.circular(0.r),
+                                    bottomRight: Radius.circular(0.r))),
+                            padding: EdgeInsets.symmetric(horizontal: 16.0.w),
+                            height: 564.h,
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 15.h,
                                   ),
-                                ),
-                                SizedBox(
-                                  height: 10.h,
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'Rate your experience with ',
-                                      style: CustomTheme
-                                          .theme.textTheme.titleMedium,
+                                  Center(
+                                    child: CircleAvatar(
+                                      radius: 30.r,
                                     ),
-                                    Text(
-                                      'IKYC Club',
-                                      style: CustomTheme
-                                          .theme.textTheme.titleMedium!
-                                          .copyWith(
-                                              fontWeight: FontWeight.w700),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: 10.0.h),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: List.generate(5, (index) {
-                                    return IconButton(
-                                      padding: EdgeInsets.zero,
-                                      onPressed: () {
-                                        setState(() {
-                                          if (index == selectedIndex) {
-                                            selectedIndex == -1;
-                                          } else {
-                                            selectedIndex = index;
-                                          }
-                                        });
-                                      },
-                                      icon: Icon(
-                                        index <= selectedIndex
-                                            ? Icons.star
-                                            : Icons.star_border,
-                                        size: 22.w,
-                                        color: Colors.amber,
+                                  ),
+                                  SizedBox(
+                                    height: 10.h,
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'Rate your experience with ',
+                                        style: CustomTheme
+                                            .theme.textTheme.titleMedium,
                                       ),
-                                    );
-                                  }),
-                                ),
-                                Center(
-                                  child: Text(
-                                    'Great what did you like the  most?',
-                                    style: CustomTheme
-                                        .theme.textTheme.headlineMedium,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 20.h,
-                                ),
-                                Center(
-                                  child: Wrap(
-                                    spacing: 2.0.w,
-
-                                    runSpacing: 15.0
-                                        .h, // Vertical spacing between cards
-                                    children: const [
-                                      ExperienceCardWidget(title: 'Food'),
-                                      ExperienceCardWidget(title: 'Price'),
-                                      ExperienceCardWidget(title: 'Experience'),
-                                      ExperienceCardWidget(title: 'Music'),
-                                      ExperienceCardWidget(
-                                          title: 'Customer Engagement'),
-                                      ExperienceCardWidget(title: 'DJ')
+                                      Text(
+                                        'IKYC Club',
+                                        style: CustomTheme
+                                            .theme.textTheme.titleMedium!
+                                            .copyWith(
+                                                fontWeight: FontWeight.w700),
+                                      ),
                                     ],
                                   ),
-                                ),
-                                SizedBox(
-                                  height: 20.h,
-                                ),
-                                Text(
-                                  'Add Custom keyword',
-                                  style:
-                                      CustomTheme.theme.textTheme.headlineLarge,
-                                ),
-                                SizedBox(
-                                  height: 10.h,
-                                ),
-                                Form(
-                                    key: key,
-                                    child: Container(
-                                      height: 44.h,
-                                      width: 345.w,
-                                      decoration: BoxDecoration(
-                                          color: const Color.fromRGBO(
-                                              55, 55, 55, 1),
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10.r))),
-                                      child: TextFormField(
-                                        
-                                        style: CustomTheme
-                                            .theme.textTheme.displayMedium!
-                                            .copyWith(
-                                                decoration:
-                                                    TextDecoration.none),
-                                        decoration: InputDecoration(
-                                           contentPadding: EdgeInsets.symmetric(vertical: 25.0.h, horizontal: 16.0.w),
-                                            border: InputBorder.none,
-                                            hintStyle: CustomTheme
-                                                .theme.textTheme.displayMedium),
-                                      ),
-                                    )),
-                                SizedBox(height: 20.0.h),
-                                Container(
-                                  height: 50.h,
-                                  width: 345.w,
-                                  decoration: BoxDecoration(
-                                      color: const Color.fromRGBO(
-                                          166, 122, 235, 1),
-                                      borderRadius: BorderRadius.all(
-                                          Radius.circular(10.r))),
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.pop(
-                                          context); // Close the BottomSheet
-                                    },
+                                  SizedBox(height: 10.0.h),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: List.generate(5, (index) {
+                                      return IconButton(
+                                        padding: EdgeInsets.zero,
+                                        onPressed: () {
+                                          setState(() {
+                                            if (index == selectedIndex) {
+                                              selectedIndex == -1;
+                                            } else {
+                                              selectedIndex = index;
+                                            }
+                                          });
+                                        },
+                                        icon: Icon(
+                                          index <= selectedIndex
+                                              ? Icons.star
+                                              : Icons.star_border,
+                                          size: 22.w,
+                                          color: Colors.amber,
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                  Center(
                                     child: Text(
-                                      'Submit & proceed',
+                                      'Great what did you like the  most?',
                                       style: CustomTheme
-                                          .theme.textTheme.displayLarge,
+                                          .theme.textTheme.headlineMedium,
                                     ),
                                   ),
-                                )
-                              ]));
-                    },
-                  ),
-                );
-              },
-            );
+                                  SizedBox(
+                                    height: 20.h,
+                                  ),
+                                  Center(
+                                    child: Wrap(
+                                      spacing: 2.0.w,
+
+                                      runSpacing: 15.0
+                                          .h, // Vertical spacing between cards
+                                      children: const [
+                                        ExperienceCardWidget(title: 'Food'),
+                                        ExperienceCardWidget(title: 'Price'),
+                                        ExperienceCardWidget(
+                                            title: 'Experience'),
+                                        ExperienceCardWidget(title: 'Music'),
+                                        ExperienceCardWidget(
+                                            title: 'Customer Engagement'),
+                                        ExperienceCardWidget(title: 'DJ')
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 20.h,
+                                  ),
+                                  Text(
+                                    'Add Custom keyword',
+                                    style: CustomTheme
+                                        .theme.textTheme.headlineLarge,
+                                  ),
+                                  SizedBox(
+                                    height: 10.h,
+                                  ),
+                                  Form(
+                                      key: key,
+                                      child: Container(
+                                        height: 44.h,
+                                        width: 345.w,
+                                        decoration: BoxDecoration(
+                                            color: const Color.fromRGBO(
+                                                55, 55, 55, 1),
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(10.r))),
+                                        child: TextFormField(
+                                          style: CustomTheme
+                                              .theme.textTheme.displayMedium!
+                                              .copyWith(
+                                                  decoration:
+                                                      TextDecoration.none),
+                                          decoration: InputDecoration(
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(
+                                                      vertical: 25.0.h,
+                                                      horizontal: 16.0.w),
+                                              border: InputBorder.none,
+                                              hintStyle: CustomTheme.theme
+                                                  .textTheme.displayMedium),
+                                        ),
+                                      )),
+                                  SizedBox(height: 20.0.h),
+                                  Container(
+                                    height: 50.h,
+                                    width: 345.w,
+                                    decoration: BoxDecoration(
+                                        color: const Color.fromRGBO(
+                                            166, 122, 235, 1),
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(10.r))),
+                                    child: ElevatedButton(
+                                     onPressed: (){},
+
+                                      child: Text(
+                                        'Submit & proceed',
+                                        style: CustomTheme
+                                            .theme.textTheme.displayLarge,
+                                      ),
+                                    ),
+                                  )
+                                ]));
+                      },
+                    ),
+                  );
+                },
+              );
+           
           },
           child: SizedBox(
             height: 12.04.h,

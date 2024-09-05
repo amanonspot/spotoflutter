@@ -82,6 +82,7 @@ flutter:
     - .env
     - assets/
     - assets/auth/
+    - assets/attendies/
     - lib/attendees/assets/
 
   # An image asset can refer to one or more resolution-specific "variants", see

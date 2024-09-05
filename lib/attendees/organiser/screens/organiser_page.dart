@@ -43,19 +43,21 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   Widget _buildIconContainer({required IconData icon, required VoidCallback onPressed}) {
     return Container(
-      width: 36,
-      height: 36, // Ensure both icons have the same height
+      width: 36.w,
+      height: 36.h, // Ensure both icons have the same height
       margin: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         color: const Color.fromRGBO(255, 255, 255, 0.16),
       ),
-      child: IconButton(
-        iconSize: 24, // Ensures that both icons are the same size
-        onPressed: onPressed,
-        icon: Icon(icon),
-        highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
+      child: Center(
+        child: IconButton(
+          iconSize: 24.sp, // Ensures that both icons are the same size
+          onPressed: onPressed,
+          icon: Icon(icon),
+          highlightColor: Colors.transparent,
+          splashColor: Colors.transparent,
+        ),
       ),
     );
   }
