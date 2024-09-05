@@ -1,13 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:spoto/utils/theme.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:intl/intl.dart';
+import 'package:image_cropper/image_cropper.dart';
 
+import 'artistwidget.dart';
 import 'imagevideopickerscreen.dart';
 import 'videoplayerwidget.dart';
 
@@ -24,24 +28,79 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
   List<String> eventtypes = ['Stand Up Comedy', 'Concert'];
   List<String> eventcategory = ['Convention', 'Seminars', 'Product Launches'];
   List<Media> selectedMedia = [];
+  List<String> eventTags = [
+    "Comedy",
+    "DJ",
+    "Experience",
+    "Open Mic",
+    "Music",
+    "Exhibition & Trade Fair",
+    "Sketching",
+    "Hip-Hop",
+    "Workshops",
+    "Techno",
+    "Art",
+    "Dance",
+    "Concert",
+    "Experience",
+    "Open Mic",
+    "Music",
+    "Exhibition & Trade Fair",
+    "Sketching",
+    "Hip-Hop",
+    "Workshops",
+    "Techno",
+    "Art",
+    "Dance",
+    "Concert",
+    "Experience",
+    "Open Mic",
+    "Music",
+    "Exhibition & Trade Fair",
+    "Sketching",
+  ];
+  List<String> selectedEventTags = [];
 
-  Future<void> pickMedia(MediaType mediaType) async {
-    final ImagePicker picker = ImagePicker();
-    XFile? pickedFile;
+  void handleTagSelection(String tag) {
+    setState(() {
+      if (selectedEventTags.contains(tag)) {
+        selectedEventTags.remove(tag);
+      } else {
+        selectedEventTags.add(tag);
+      }
+    });
+  }
 
-    if (mediaType == MediaType.image) {
-      pickedFile = await picker.pickImage(source: ImageSource.gallery);
-    } else {
-      pickedFile = await picker.pickVideo(source: ImageSource.gallery);
-    }
+  Future<void> pickMedia() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.media,
+      allowMultiple: true,
+    );
 
-    if (pickedFile != null) {
-      setState(() {
-        selectedMedia.add(Media(
+    if (result != null) {
+      List<Media> mediaList = result.files.map((file) {
+        MediaType mediaType = file.extension == 'mp4' || file.extension == 'mov'
+            ? MediaType.video
+            : MediaType.image;
+        return Media(
           type: mediaType,
-          file: File(pickedFile!.path),
-        ));
-      });
+          file: File(file.path!),
+        );
+      }).toList();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => MediaResizingScreen(
+            mediaList: mediaList,
+            onMediaResized: (resizedMedia) {
+              setState(() {
+                selectedMedia = resizedMedia;
+              });
+            },
+          ),
+        ),
+      );
     }
   }
 
@@ -298,6 +357,22 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                   SizedBox(
                     height: 30.h,
                   ),
+                  Text(
+                    'Define your event',
+                    style: CustomTheme.theme.textTheme.headlineMedium?.copyWith(
+                        color: const Color(0xFFF7F7F7).withOpacity(0.8)),
+                  ),
+                  SizedBox(
+                    height: 15.h,
+                  ),
+                  TagCarousel(
+                    tags: eventTags,
+                    selectedTags: selectedEventTags,
+                    onTagSelected: handleTagSelection,
+                  ),
+                  SizedBox(
+                    height: 30.h,
+                  ),
                   const TextInputFormWidget(
                       title: 'Add custom keyword', hintText: ''),
                   SizedBox(
@@ -313,20 +388,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                   ),
                   selectedMedia.isEmpty
                       ? GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ImageVideoPickerScreen(
-                                  onMediaSelected: (media) {
-                                    setState(() {
-                                      selectedMedia.add(media);
-                                    });
-                                  },
-                                ),
-                              ),
-                            );
-                          },
+                          onTap: pickMedia,
                           child: Container(
                             height: 84.h,
                             width: 345.w,
@@ -383,10 +445,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                             enableInfiniteScroll: false,
                             initialPage: 0,
                           ),
-                          items: selectedMedia.asMap().entries.map((entry) {
-                            int index = entry.key;
-                            Media media = entry.value;
-
+                          items: selectedMedia.map((media) {
                             return Builder(
                               builder: (BuildContext context) {
                                 return Stack(
@@ -403,10 +462,11 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         ),
                                       ),
                                       child: media.type == MediaType.image
-                                          ? Image.file(media.file,
-                                              fit: BoxFit.cover)
-                                          : VideoPlayerWidget(media
-                                              .file), // Implement VideoPlayerWidget
+                                          ? Image.file(
+                                              media.file,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : VideoPlayerWidget(media.file),
                                     ),
                                     Positioned(
                                       top: 5,
@@ -415,7 +475,9 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                         icon: Icon(Icons.close,
                                             color: Colors.red),
                                         onPressed: () {
-                                          removeMedia(index);
+                                          setState(() {
+                                            selectedMedia.remove(media);
+                                          });
                                         },
                                       ),
                                     ),
@@ -423,52 +485,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 );
                               },
                             );
-                          }).toList()
-                            ..add(
-                              Builder(
-                                builder: (BuildContext context) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      showDialog(
-                                        context: context,
-                                        builder: (BuildContext context) {
-                                          return AlertDialog(
-                                            title: Text('Add Media'),
-                                            content: Text(
-                                                'Pick an image or video to add.'),
-                                            actions: [
-                                              TextButton(
-                                                onPressed: () {
-                                                  pickMedia(MediaType.image);
-                                                  Navigator.of(context).pop();
-                                                },
-                                                child: Text('Pick Image'),
-                                              ),
-                                              TextButton(
-                                                onPressed: () {
-                                                  pickMedia(MediaType.video);
-                                                  Navigator.of(context).pop();
-                                                },
-                                                child: Text('Pick Video'),
-                                              ),
-                                            ],
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: Colors.black.withOpacity(0.5),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Icon(Icons.add,
-                                          color: Colors.white, size: 60),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
+                          }).toList(),
                         ),
                   SizedBox(
                     height: 30.h,
@@ -518,33 +535,149 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                     style: CustomTheme.theme.textTheme.headlineMedium?.copyWith(
                         color: const Color(0xFFF7F7F7).withOpacity(0.8)),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          readOnly: true,
-                          controller: TextEditingController(text: fromDateTime),
-                          decoration: InputDecoration(
-                            labelText: 'From',
-                            suffixIcon: Icon(Icons.calendar_today),
+                  SizedBox(
+                    height: 15.h,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => _selectDateTime('from'),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 5.0.w, vertical: 26.0.h),
+                              decoration: BoxDecoration(
+                                color:
+                                    const Color(0xFFFFFFFF).withOpacity(0.04),
+                                border:
+                                    Border.all(color: const Color(0xFF373737)),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              child: Row(
+                                children: [
+                                  if (fromDateTime.isNotEmpty) ...[
+                                    Icon(Icons.calendar_today,
+                                        size: 16.0, color: Colors.grey),
+                                    SizedBox(width: 8.0),
+                                    Text(
+                                      dateFormat
+                                          .format(DateTime.parse(fromDateTime)),
+                                      style: CustomTheme
+                                          .theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                              color: const Color(0xFFF7F7F7)
+                                                  .withOpacity(0.8)),
+                                    ),
+                                    SizedBox(
+                                        width:
+                                            16.0), // Spacing between date and time
+                                    Icon(Icons.access_time,
+                                        size: 16.0, color: Colors.grey),
+                                    SizedBox(width: 8.0),
+                                    Text(
+                                      timeFormat
+                                          .format(DateTime.parse(fromDateTime)),
+                                      style: CustomTheme
+                                          .theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                              color: const Color(0xFFF7F7F7)
+                                                  .withOpacity(0.8)),
+                                    ),
+                                  ] else
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.calendar_today,
+                                            size: 20.0, color: Colors.grey),
+                                        SizedBox(
+                                          width: 5.w,
+                                        ),
+                                        Text(
+                                          'Select From Date & Time',
+                                          style: CustomTheme
+                                              .theme.textTheme.labelMedium
+                                              ?.copyWith(
+                                                  color: const Color(0xFFF7F7F7)
+                                                      .withOpacity(0.8)),
+                                        ),
+                                      ],
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
-                          onTap: () => _selectDateTime('from'),
                         ),
-                      ),
-                      SizedBox(width: 16.0),
-                      Expanded(
-                        child: TextFormField(
-                          readOnly: true,
-                          controller: TextEditingController(text: toDateTime),
-                          decoration: InputDecoration(
-                            labelText: 'To',
-                            suffixIcon: Icon(Icons.calendar_today),
+                        SizedBox(width: 16.0.w),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => _selectDateTime('to'),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 12.0.w, vertical: 26.0.h),
+                              decoration: BoxDecoration(
+                                color:
+                                    const Color(0xFFFFFFFF).withOpacity(0.04),
+                                border:
+                                    Border.all(color: const Color(0xFF373737)),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              child: Row(
+                                children: [
+                                  if (toDateTime.isNotEmpty) ...[
+                                    const Icon(Icons.calendar_today,
+                                        size: 16.0, color: Colors.grey),
+                                    SizedBox(width: 8.0.w),
+                                    Text(
+                                      dateFormat
+                                          .format(DateTime.parse(toDateTime)),
+                                      style: CustomTheme
+                                          .theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                              color: const Color(0xFFF7F7F7)
+                                                  .withOpacity(0.8)),
+                                    ),
+                                    SizedBox(
+                                        width: 16.0
+                                            .w), // Spacing between date and time
+                                    const Icon(Icons.access_time,
+                                        size: 16.0, color: Colors.grey),
+                                    SizedBox(width: 8.0),
+                                    Text(
+                                      timeFormat
+                                          .format(DateTime.parse(toDateTime)),
+                                      style: CustomTheme
+                                          .theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                              color: const Color(0xFFF7F7F7)
+                                                  .withOpacity(0.8)),
+                                    ),
+                                  ] else
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.calendar_today,
+                                            size: 20.0, color: Colors.grey),
+                                        SizedBox(
+                                          width: 5.w,
+                                        ),
+                                        Text(
+                                          'Select To Date & Time',
+                                          style: CustomTheme
+                                              .theme.textTheme.labelMedium
+                                              ?.copyWith(
+                                                  color: const Color(0xFFF7F7F7)
+                                                      .withOpacity(0.8)),
+                                        ),
+                                      ],
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
-                          onTap: () => _selectDateTime('to'),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   SizedBox(
                     height: 30.h,
@@ -624,6 +757,30 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                       ],
                     ),
                   ),
+                  SizedBox(
+                    height: 30.h,
+                  ),
+                  Text(
+                    "Step 2",
+                    style: CustomTheme.theme.textTheme.headlineMedium,
+                  ),
+                  Text(
+                    "Make it stand out",
+                    style: CustomTheme.theme.textTheme.displayLarge!
+                        .copyWith(fontSize: 20.sp),
+                  ),
+                  SizedBox(
+                    height: 36.h,
+                    width: 266.w,
+                    child: Text(
+                      "Maximize your outreach with our intuitive email marketing tool. Design stunning emails.",
+                      style: CustomTheme.theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  ArtistCarousel(),
                   SizedBox(
                     height: 30.h,
                   ),
@@ -746,6 +903,70 @@ class TextInputFormWidget extends StatelessWidget {
           )
         ],
       ),
+    );
+  }
+}
+
+class TagCarousel extends StatelessWidget {
+  final List<String> tags;
+  final List<String> selectedTags;
+  final Function(String tag) onTagSelected;
+
+  const TagCarousel({
+    super.key,
+    required this.tags,
+    required this.selectedTags,
+    required this.onTagSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    // Splitting the tags into chunks of 8 for rows
+    final List<List<String>> rows = [];
+    for (int i = 0; i < tags.length; i += 8) {
+      rows.add(tags.sublist(i, i + 8 > tags.length ? tags.length : i + 8));
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: rows.map((rowTags) => buildTagRow(rowTags)).toList(),
+      ),
+    );
+  }
+
+  Widget buildTagRow(List<String> rowTags) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: rowTags.map((tag) {
+        bool isSelected = selectedTags.contains(tag);
+        return GestureDetector(
+          onTap: () {
+            onTagSelected(tag);
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 8.0.h),
+            margin: EdgeInsets.symmetric(horizontal: 4.0.w, vertical: 8.0.h),
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? const Color(0xFfA67AEB)
+                  : const Color(0xFFFFFFFF).withOpacity(0.04),
+              borderRadius: BorderRadius.circular(20.0),
+              border: isSelected
+                  ? Border.all()
+                  : Border.all(color: Color(0xFF373737)),
+            ),
+            child: Text(
+              tag,
+              style: CustomTheme.theme.textTheme.labelMedium?.copyWith(
+                // color: isSelected ? Colors.black : Colors.white,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }
