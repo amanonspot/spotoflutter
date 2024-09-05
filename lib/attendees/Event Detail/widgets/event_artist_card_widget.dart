@@ -26,7 +26,7 @@ class EventArtistCardWidget extends StatelessWidget {
           width: 74.w,
           child: CircleAvatar(
             radius: 74.r,
-            backgroundImage: NetworkImage(artistImg),
+            backgroundImage: AssetImage(artistImg),
           ),
         ),
         Column(

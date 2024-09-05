@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spoto/attendees/tickets/screens/book_tickets_screen.dart';
-import 'package:spoto/utils/theme.dart';
 import 'package:spoto/attendees/Event%20Detail/widgets/about_event_widget.dart';
 import 'package:spoto/attendees/Event%20Detail/widgets/event_artist_card_widget.dart';
 import 'package:spoto/attendees/Event%20Detail/widgets/event_date_widget.dart';
@@ -13,6 +11,8 @@ import 'package:spoto/attendees/Event%20Detail/widgets/organised_by_widget.dart'
 import 'package:spoto/attendees/Event%20Detail/widgets/price_widget.dart';
 import 'package:spoto/attendees/Event%20Detail/widgets/show_flow_artist_widget.dart';
 import 'package:spoto/attendees/Event%20Detail/widgets/ticket_card_widget.dart';
+import 'package:spoto/attendees/tickets/screens/book_tickets_screen.dart';
+import 'package:spoto/utils/theme.dart';
 
 class EventDetailPage extends StatefulWidget {
   const EventDetailPage({super.key});
@@ -60,10 +60,10 @@ class _EventDetailPageState extends State<EventDetailPage>
                 StretchMode.blurBackground,
                 StretchMode.zoomBackground,
               ],
-              background: Image.network(
+              background: Image.asset(
                 height: 480.h,
                 width: 393.w,
-                'https://s3-alpha-sig.figma.com/img/a444/96fa/78dda621631d0292fdb30bbd6fec3190?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=cNYFEmjtwwXbrYnsbD6SCAdTIbguESF6CxPqm~~rNs623rHdfjxOdiG4VwBk~aASxd7rQmSckLI-i-EB6w50o3gSCgXE225cJEY0EWKK6kciPdWHfcfOpHxmBB9rzrATZKY3r9e-PkSjEiHiYgRc6yNjtjHKImfqv4kNpFGpkN~wVeJGu2rrT8Ff4nws15LiTb8MAwBfj6Y4cAOxTGd5VhcUvZOy99n0Mj49T6QuhJnpX9LygCYngwAz0UenkrXyQ-G0x~ZQpB2vgNYxCjWylFZcYlx58TRHKbxGCff7xfpnnFhHXV~mzOi5jEsYQ9Ynke~mPrjpQBb79O~ykk6ANg__',
+                './assets/auth/temp_image.png',
                 fit: BoxFit.cover,
               ),
             ),
@@ -132,7 +132,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                       artistDesc:
                           'Join us for an electrifying night of beats and rhythms at our college DJ evening.',
                       artistImg:
-                          'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
+                          './assets/auth/temp_image.png',
                       artistName: 'Tasmania, DJ',
                     ),
                     SizedBox(
@@ -165,7 +165,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                         children: const [
                           ShowFlowArtistWidget(
                               img:
-                                  'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
+                                  './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
@@ -173,7 +173,14 @@ class _EventDetailPageState extends State<EventDetailPage>
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
                               img:
-                                  'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
+                                  './assets/auth/temp_image.png',
+                              name: 'Tasmania',
+                              from: '5:30 P.M',
+                              to: '10:00 P.M',
+                              desc:
+                                  'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
+                          ShowFlowArtistWidget(
+                              img : './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
@@ -181,7 +188,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
                               img:
-                                  'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
+                                 './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
@@ -189,15 +196,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
                               img:
-                                  'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
-                              name: 'Tasmania',
-                              from: '5:30 P.M',
-                              to: '10:00 P.M',
-                              desc:
-                                  'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
-                          ShowFlowArtistWidget(
-                              img:
-                                  'https://s3-alpha-sig.figma.com/img/7977/6579/da26265f1e9101307de35e2cc0e3fd5a?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=jfLn4RJE5dEOqVcZwYkPJRb8SNkZ8hg0jCp0Y26HLOWhOC3OYCzU1f-V9IyGgu-qDi52pgil3LA6LZQS0EL6~-T4cDMrIG~hccdjIS5RG6bGhJw3n6gi8VNTkw-jQdnq0YSq97i99~CSAWB1X4K4esLJS-uDIrLzYHPHSjmlbTLIN0wP-EgC4GB6NfCtMxxE9jRcKDhZLHfgKLeNX8gGr89L3ai74DL-2noS-Ca4m3Jmr9RpLs-DHZIYh6NYohirhJh896e8bhD8k9gagw0I-6bHVxQ~M2Ov29NwnhAqjLA0sa4mUTg5mY1i1P-eNCv15W4HnPvtU1~8HtNhW-xgtg__',
+                                  './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
@@ -232,7 +231,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                               padding: EdgeInsets.all(8.0),
                               child: GalleryWidget(
                                   img:
-                                      'https://s3-alpha-sig.figma.com/img/2b9f/f880/76d3c849e2da0ab879504c13c2069273?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=Sl149-OILrs1Zg~1iek-aB76h~db88KP-PqdMnt45fCzgnUThwyVxr1Aa0n4-OkW5bYS0fa0zzkoeKFU~EgeZ-o7JTqiEjeFYY5eUGj~G1iHfZDC8~lsrJmGgsjHusAuJcxpLb7rB8dsjwPTaGUUMVFY4dxPL6NwATix4~SG7lJ7jYZQNR5uQq~8vJ9oEFAR9J8hNn~5OVAZAucK5tKUZRRs9VpjrUdhOPJFLP4gSAKFwjWLHtPgp4Ov4z7TxNDU8JQVH8yDber8qm2bC2Zl8GYrRvely5DFm0vbfNCCWnusJ8mdtIqbRnozW8WaSn0Ub9Yqi7He6XC2DQalOtzsUA__'),
+                                      './assets/auth/temp_image.png'),
                             );
                           }),
                     ),
@@ -242,7 +241,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                     const Center(
                         child: OrganizerByCardWidget(
                             clubImage:
-                                'https://s3-alpha-sig.figma.com/img/d0e9/da8b/c5555d6c6b9a8275190501a43012c85c?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=JMM53jJUHTzji4FDHQdAuEaHNkIwW5feklJqBYK4j-6bK5ass5D6efdy5JCCiUN-pyRAjW~kcx8np6Fm5wTiP0oBDtkrphZnwgOzW4BvVDdxXb44XRaDJELnmR49GGAns8HvkGGTFEa6caX62GcMvISFTNWVS07BrS3IwuwRIc6tP47LOrgLTxwouN4lXgFuxbM4zjvxK-RShBq-aj~EeDRZ-7T0sZOnIyyqal29EcWChvw2n7TkE7aVgb3nWCEwxyovzvxG2SdvpzFxo47YNp1vMpZEvLpW-j6O0gPBVp9eQ5h5hUhJdTkksKFDYXhYqxb5rQn-wylZm2VuFVFMvQ__',
+                                './assets/auth/temp_image.png',
                             clubName: 'Test',
                             followers: 550)),
                   ],
@@ -304,7 +303,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                       child: ElevatedButton(
                           style: ButtonStyle(
                               minimumSize:
-                                  MaterialStateProperty.all(Size(341.w, 50.h))),
+                                  WidgetStateProperty.all(Size(341.w, 50.h))),
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {

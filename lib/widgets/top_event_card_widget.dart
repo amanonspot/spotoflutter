@@ -32,8 +32,8 @@ class TopEventCardWidget extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10.r),
-            child: Image.network(
-            'https://s3-alpha-sig.figma.com/img/a444/96fa/78dda621631d0292fdb30bbd6fec3190?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=cNYFEmjtwwXbrYnsbD6SCAdTIbguESF6CxPqm~~rNs623rHdfjxOdiG4VwBk~aASxd7rQmSckLI-i-EB6w50o3gSCgXE225cJEY0EWKK6kciPdWHfcfOpHxmBB9rzrATZKY3r9e-PkSjEiHiYgRc6yNjtjHKImfqv4kNpFGpkN~wVeJGu2rrT8Ff4nws15LiTb8MAwBfj6Y4cAOxTGd5VhcUvZOy99n0Mj49T6QuhJnpX9LygCYngwAz0UenkrXyQ-G0x~ZQpB2vgNYxCjWylFZcYlx58TRHKbxGCff7xfpnnFhHXV~mzOi5jEsYQ9Ynke~mPrjpQBb79O~ykk6ANg__',
+            child: Image.asset(
+            'assets/auth/temp_image.png',
               fit: BoxFit.cover,
               height: 340.h,
               width: 341.w,
@@ -43,15 +43,15 @@ class TopEventCardWidget extends StatelessWidget {
             right: 10.w,
             top: 20.h,
             child: Container(
-            height:50.h,
-            width: 50.w,
+            height:30.h,
+            width: 37.w,
             
             decoration: BoxDecoration(
               color: Colors.grey,
               borderRadius: BorderRadius.only(topLeft: Radius.circular(15.r),topRight: Radius.circular(15.r),bottomLeft:Radius.circular(15.r) ,
-              bottomRight:Radius.circular(15.r) )
+              bottomRight:Radius.circular(10.r) )
             ),
-            child: IconButton(onPressed: (){}, icon: const Icon(Icons.favorite_border,color:Colors.white,size: 25,),),
+            child: IconButton(padding: EdgeInsets.zero,onPressed: (){}, icon:  Icon(Icons.favorite_border,color:Colors.white,size: 12.sp,),),
           )), 
           //GlassmorphicIconButton(),
           Positioned(

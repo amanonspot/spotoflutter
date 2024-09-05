@@ -372,7 +372,7 @@ class _DashboardState extends State<Dashboard> {
                 itemCount: 10,scrollDirection: Axis.horizontal,itemBuilder: (context,index){
                 return const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10),
-                  child: ArtistProfileWidget(artistImage:'https://s3-alpha-sig.figma.com/img/fb23/f51e/dd51dfcd2f578f85cdc4676a9238784c?Expires=1723420800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=QVL1PBx0Tr5GnI7X7AmOJihx6-mYyh0jJ-X~4jm9nL08OBadMV7FEVr-9BV1dMUlyz72Im5ZskdB6L69lmXIMN3Ha8m5dI-qrER1x4muMsQEd-XOnVtGw~YowNWt9Jtc9ZqgrEWLu-kIt0b1pgi0~JDnQzjO0mpZyqK2qRvJlWXtNmCeb9V3gR9efw~5W0XYlZ0jaAUYDKB0zbS~yjwbC8wPCFrWpNM~6Zlx67GTplV4kdFqTIa~3xJIkNNZZ00G1FbM6V11b2IQ0ZdeD0m5sRG5-2peG3y8iyB3o9rRIlSyh-6ErDkpMQ9JwgujF0OrCzV94rwKNXh0wOa1nYyU-w__&width=1000', artistName: 'Manav' ,),
+                  child: ArtistProfileWidget(artistImage:'./assets/auth/artist.jpg', artistName: 'Manav' ,),
                 ); 
               }),
             ),
@@ -394,7 +394,7 @@ class _DashboardState extends State<Dashboard> {
               child:ListView.builder(itemCount: 10,scrollDirection: Axis.horizontal,itemBuilder: (context,index){
                 return  const Padding(
                   padding: EdgeInsets.all(8.0),
-                  child: OrganizersCardWidget(clubImage: '', clubName:'Test', followers: 550),
+                  child: OrganizersCardWidget(clubImage: './assets/auth/club.png', clubName:'Test', followers: 550),
                 );
               })
             ),

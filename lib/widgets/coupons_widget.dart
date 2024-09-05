@@ -10,7 +10,7 @@ class CouponsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 295.w,
-      height: 123.h,
+      height: 128.h,
       decoration: BoxDecoration(
         color: const Color.fromRGBO(177, 240, 65, 1),
         borderRadius: BorderRadius.all(Radius.circular(10.r)),

@@ -104,7 +104,9 @@ class TicketLookWidget extends StatelessWidget {
                           ),
                           const Spacer(),
 
-                          const CouponsWidget()
+                          const CouponsWidget(),
+                          SizedBox(
+                          height: 40.h,)
                           
                         ],
                       ),
