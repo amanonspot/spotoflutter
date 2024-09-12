@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:glassmorphism/glassmorphism.dart';
 
 import 'authentication/app_cubit.dart';
 import 'authentication/screens/allscreens.dart';
@@ -95,18 +96,30 @@ class _ScaffoldWithCustomNavBarState extends State<ScaffoldWithCustomNavBar> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Container(
+                GlassmorphicContainer(
                   height: 64.h,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF999999).withOpacity(0.8),
-                    borderRadius: BorderRadius.circular(10.0.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        spreadRadius: 2,
-                        blurRadius: 10,
-                        offset: const Offset(0, 5),
-                      ),
+                  width: double.maxFinite,
+                  borderRadius: 10.0.r,
+                  blur: 20,
+                  // alignment: Alignment.bottomCenter,
+                  border: 0.w,
+                  linearGradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        const Color(0xFF999999).withOpacity(0.2),
+                        const Color((0xFF999999)).withOpacity(0.2),
+                      ],
+                      stops: const [
+                        0.1,
+                        1,
+                      ]),
+                  borderGradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      const Color(0xFF999999).withOpacity(0.2),
+                      const Color((0xFF999999)).withOpacity(0.2),
                     ],
                   ),
                   child: Padding(
