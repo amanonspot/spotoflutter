@@ -10,14 +10,13 @@ class VoucherScreen extends StatefulWidget {
   State<VoucherScreen> createState() => _VoucherScreenState();
 }
 
-class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProviderStateMixin{
+class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    
   }
 
   @override
@@ -25,58 +24,64 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
     _tabController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
       appBar: AppBar(
+        backgroundColor: Colors.black,
         title: Text(
           "My Rewards",
-          style: CustomTheme.theme.textTheme.displayMedium!
-              .copyWith(fontSize: 18.sp),
+          style: CustomTheme.theme.textTheme.displayMedium!.copyWith(fontSize: 18.sp),
         ),
         centerTitle: true,
       ),
       body: Column(
         children: [
+          // Information Container
           Container(
             height: 116.h,
             width: 341.w,
             decoration: BoxDecoration(
-                border: Border.all(color: const Color.fromRGBO(0, 0, 0, .1)),
-                color: const Color.fromRGBO(255, 255, 255, 0.06)),
+              border: Border.all(color: const Color.fromRGBO(0, 0, 0, .1)),
+              color: const Color.fromRGBO(255, 255, 255, 0.06),
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
+                // Coin Rewards
+                Expanded(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         "Coin rewards",
                         style: CustomTheme.theme.textTheme.titleMedium,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             "0",
-                            style: CustomTheme.theme.textTheme.displayLarge!
-                                .copyWith(fontSize: 20.sp),
+                            style: CustomTheme.theme.textTheme.displayLarge!.copyWith(fontSize: 20.sp),
                           ),
-                          // Image.asset(
-                          //   './assets/attendies/coins.png',
-                          //   height: 18.h,
-                          //   width: 18.w,
-                          // ),
+                          Image.asset('./assets/attendies/coins.png',height: 18.h,
+                          width: 18.w,)
                         ],
                       ),
                     ],
                   ),
                 ),
+                // Divider
                 VerticalDivider(
                   width: 44.w,
+                  thickness: 1,
                 ),
-                Container(
+                // Vouchers
+                Expanded(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         "Vouchers",
@@ -84,8 +89,7 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
                       ),
                       Text(
                         "0",
-                        style: CustomTheme.theme.textTheme.displayLarge!
-                            .copyWith(fontSize: 20.sp),
+                        style: CustomTheme.theme.textTheme.displayLarge!.copyWith(fontSize: 20.sp),
                       ),
                     ],
                   ),
@@ -93,6 +97,7 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
               ],
             ),
           ),
+          // Tab Bar
           SizedBox(
           height: 68.h,
           child: Row(
@@ -104,30 +109,52 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
                   dividerColor: Colors.transparent,
                   controller: _tabController,
                   tabs: const [
-                    
                     Tab(
-                      text: 'All',
+                      text: 'Events',
                     ),
                     Tab(
-                      text: 'Expiring Soon',
+                      text: 'Collections',
                     ),
                     Tab(
-                      text: 'Expired',
+                      text: 'About',
                     ),
                   ],
                 ),
               ),
-              SizedBox(width: 80.w),
-               // This will push the tabs to the left.
+              SizedBox(width: 80.w), // This will push the tabs to the left.
             ],
           ),
-          
         ),
-        TabBarView(controller: _tabController,children: const [
-         VoucherWidget(),
-         VoucherWidget(),
-         VoucherWidget()
-        ])
+          // Tab Bar View
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children:  [
+                Column(
+                  children: [
+                    const VoucherWidget(),
+                    SizedBox(height: 20.h,),
+                    const VoucherWidget(),
+                  ],
+                ),
+                  Column(
+                  children: [
+                    const VoucherWidget(),
+                    SizedBox(height: 20.h,),
+                    const VoucherWidget(),
+                  ],
+                ),
+                  Column(
+                  children: [
+                    const VoucherWidget(),
+                    SizedBox(height: 20.h,),
+                    const VoucherWidget(),
+                  ],
+                ),
+              
+              ],
+            ),
+          ),
         ],
       ),
     );
