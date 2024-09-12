@@ -131,8 +131,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                     const EventArtistCardWidget(
                       artistDesc:
                           'Join us for an electrifying night of beats and rhythms at our college DJ evening.',
-                      artistImg:
-                          './assets/auth/temp_image.png',
+                      artistImg: './assets/auth/temp_image.png',
                       artistName: 'Tasmania, DJ',
                     ),
                     SizedBox(
@@ -164,39 +163,35 @@ class _EventDetailPageState extends State<EventDetailPage>
                         controller: _tabController,
                         children: const [
                           ShowFlowArtistWidget(
-                              img:
-                                  './assets/auth/temp_image.png',
+                              img: './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
                               desc:
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
-                              img:
-                                  './assets/auth/temp_image.png',
+                              img: './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
                               desc:
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
-                              img : './assets/auth/temp_image.png',
+                              img: './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
                               desc:
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
-                              img:
-                                 './assets/auth/temp_image.png',
+                              img: './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
                               desc:
                                   'Join us for an electrifying night of beats and rhythms at our college DJ evening.'),
                           ShowFlowArtistWidget(
-                              img:
-                                  './assets/auth/temp_image.png',
+                              img: './assets/auth/temp_image.png',
                               name: 'Tasmania',
                               from: '5:30 P.M',
                               to: '10:00 P.M',
@@ -230,8 +225,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                             return const Padding(
                               padding: EdgeInsets.all(8.0),
                               child: GalleryWidget(
-                                  img:
-                                      './assets/auth/temp_image.png'),
+                                  img: './assets/auth/temp_image.png'),
                             );
                           }),
                     ),
@@ -240,8 +234,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                     ),
                     const Center(
                         child: OrganizerByCardWidget(
-                            clubImage:
-                                './assets/auth/temp_image.png',
+                            clubImage: './assets/auth/temp_image.png',
                             clubName: 'Test',
                             followers: 550)),
                   ],
@@ -303,7 +296,7 @@ class _EventDetailPageState extends State<EventDetailPage>
                       child: ElevatedButton(
                           style: ButtonStyle(
                               minimumSize:
-                                  WidgetStateProperty.all(Size(341.w, 50.h))),
+                                  MaterialStateProperty.all(Size(341.w, 50.h))),
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -30,99 +31,103 @@ class _ArtistCarouselState extends State<ArtistCarousel> {
           builder: (BuildContext context, StateSetter setState) {
             return AlertDialog(
               backgroundColor: const Color(0xFF060606),
-              // title: Text(artist == null ? 'Add Artist' : 'Edit Artist'),
               content: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 35.h),
-                child: Container(
-                  width: MediaQuery.of(context).size.width * 0.8,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Artist details',
-                        style: CustomTheme.theme.textTheme.headlineMedium
-                            ?.copyWith(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Artist details',
+                      style: CustomTheme.theme.textTheme.headlineMedium
+                          ?.copyWith(
+                              color: const Color(0xFFF7F7F7).withOpacity(0.8)),
+                    ),
+                    SizedBox(height: 24.h),
+                    GestureDetector(
+                      onTap: () async {
+                        final ImagePicker _picker = ImagePicker();
+                        final XFile? image = await _picker.pickImage(
+                            source: ImageSource.gallery);
+                        if (image != null) {
+                          setState(() {
+                            profilePhoto = image.path; // Update the photo path
+                          });
+                        }
+                      },
+                      child: Container(
+                        height: 84.h,
+                        width: 345.w,
+                        decoration: profilePhoto.isEmpty
+                            ? BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(12.r)),
                                 color:
-                                    const Color(0xFFF7F7F7).withOpacity(0.8)),
-                      ),
-                      SizedBox(
-                        height: 24.h,
-                      ),
-                      GestureDetector(
-                        onTap: () async {
-                          final ImagePicker _picker = ImagePicker();
-                          final XFile? image = await _picker.pickImage(
-                              source: ImageSource.gallery);
-                          if (image != null) {
-                            setState(() {
-                              profilePhoto =
-                                  image.path; // Update the photo path
-                            });
-                          }
-                        },
-                        child: Container(
-                          height: 84.h,
-                          width: 345.w,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(12.r)),
-                            color: const Color(0xFFFFFFFF).withOpacity(0.04),
-                            border: Border.all(
-                              color: const Color(0xFF373737),
-                              width: 1,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Icon(
-                                Icons.add,
-                                size: 60,
-                                color:
-                                    const Color(0xFFF7F7F7).withOpacity(0.80),
-                              ),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                    const Color(0xFFFFFFFF).withOpacity(0.04),
+                                border: Border.all(
+                                  color: const Color(0xFF373737),
+                                  width: 1,
+                                ),
+                              )
+                            : const BoxDecoration(),
+                        child: profilePhoto.isEmpty
+                            ? Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
                                 children: [
-                                  Text(
-                                    'Add Profile Photo',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineMedium
-                                        ?.copyWith(
-                                            color: const Color(0xFFF7F7F7)
-                                                .withOpacity(0.80)),
+                                  Icon(
+                                    Icons.add,
+                                    size: 60,
+                                    color: const Color(0xFFF7F7F7)
+                                        .withOpacity(0.80),
                                   ),
-                                  SizedBox(height: 4.h),
-                                  Text(
-                                    'Best fit 110 X 110 (1:1) Square',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                            color: const Color(0xFFC1C1C1)),
-                                  )
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Add Profile Photo',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium
+                                            ?.copyWith(
+                                                color: const Color(0xFFF7F7F7)
+                                                    .withOpacity(0.80)),
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      Text(
+                                        'Best fit 110 X 110 (1:1) Square',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                                color: const Color(0xFFC1C1C1)),
+                                      )
+                                    ],
+                                  ),
+                                  SizedBox(width: 40),
                                 ],
+                              )
+                            : Center(
+                                child: CircleAvatar(
+                                  radius: 42.r, // Adjust radius as needed
+                                  backgroundImage:
+                                      FileImage(File(profilePhoto)),
+                                ),
                               ),
-                              SizedBox(width: 40),
-                            ],
-                          ),
-                        ),
                       ),
-                      TextField(
-                        controller: fullNameController,
-                        decoration: InputDecoration(labelText: 'Full Name'),
-                      ),
-                      TextField(
-                        controller: artistDetailsController,
-                        decoration:
-                            InputDecoration(labelText: 'Artist Details'),
-                        maxLines: 3,
-                      ),
-                    ],
-                  ),
+                    ),
+                    TextField(
+                      controller: fullNameController,
+                      decoration: InputDecoration(labelText: 'Full Name'),
+                    ),
+                    TextField(
+                      controller: artistDetailsController,
+                      decoration: InputDecoration(labelText: 'Artist Details'),
+                      maxLines: 3,
+                    ),
+                  ],
                 ),
               ),
               actions: [
@@ -162,7 +167,6 @@ class _ArtistCarouselState extends State<ArtistCarousel> {
         );
       },
     ).then((_) {
-      // Trigger a rebuild of the main widget's state after the dialog closes
       setState(() {});
     });
   }
@@ -171,8 +175,9 @@ class _ArtistCarouselState extends State<ArtistCarousel> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: 150.h,
+        Container(
+          color: Colors.transparent,
+          height: 100.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: artists.length + 1, // +1 for the "Add Artist" card
@@ -183,12 +188,8 @@ class _ArtistCarouselState extends State<ArtistCarousel> {
                     ? GestureDetector(
                         onTap: () => _showArtistDialog(),
                         child: CircleAvatar(
-                          child: Card(
-                            child: SizedBox(
-                              width: 100.w,
-                              child: Center(child: Text('Add Artist')),
-                            ),
-                          ),
+                          radius: 200.r,
+                          child: Center(child: Text('Add Artist')),
                         ),
                       )
                     : const SizedBox.shrink();

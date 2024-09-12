@@ -14,13 +14,19 @@ class Media {
   Media({required this.type, required this.file});
 }
 
-class ImageVideoPickerScreen extends StatelessWidget {
+class ImageVideoPickerScreen extends StatefulWidget {
   final Function(List<Media>) onMediaSelected;
 
   const ImageVideoPickerScreen({super.key, required this.onMediaSelected});
 
+  @override
+  _ImageVideoPickerScreenState createState() => _ImageVideoPickerScreenState();
+}
+
+class _ImageVideoPickerScreenState extends State<ImageVideoPickerScreen> {
+  List<Media> _selectedMedia = [];
+
   Future<void> pickMedia(BuildContext context) async {
-    // Open the gallery to pick multiple images or videos
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       allowMultiple: true,
       type: FileType.media,
@@ -37,10 +43,55 @@ class ImageVideoPickerScreen extends StatelessWidget {
         );
       }).toList();
 
-      onMediaSelected(selectedMedia);
-      Navigator.of(context)
-          .pop(); // Return to the previous screen after picking
+      // Process each selected media (crop images or resize videos)
+      for (var media in selectedMedia) {
+        if (media.type == MediaType.image) {
+          File? croppedFile = await _cropImage(media.file);
+          if (croppedFile != null) {
+            _selectedMedia.add(Media(type: MediaType.image, file: croppedFile));
+          }
+        } else if (media.type == MediaType.video) {
+          File? resizedFile = await _resizeVideo(media.file);
+          if (resizedFile != null) {
+            _selectedMedia.add(Media(type: MediaType.video, file: resizedFile));
+          }
+        }
+      }
+
+      widget.onMediaSelected(_selectedMedia);
+      Navigator.of(context).pop();
     }
+  }
+
+  Future<File?> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      aspectRatio: const CropAspectRatio(ratioX: 4, ratioY: 5),
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Colors.black,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: true,
+          hideBottomControls: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+
+    if (croppedFile != null) {
+      return File(croppedFile.path);
+    }
+    return null;
+  }
+
+  Future<File?> _resizeVideo(File videoFile) async {
+    // Implement your video resizing logic here using ffmpeg or similar package.
+    // For now, we'll just return the original file as a placeholder.
+    return videoFile;
   }
 
   @override
@@ -65,169 +116,6 @@ class ImageVideoPickerScreen extends StatelessWidget {
         onPressed: () => pickMedia(context),
         child: Icon(Icons.add),
       ),
-    );
-  }
-}
-
-class MediaResizingScreen extends StatefulWidget {
-  final List<Media> mediaList;
-  final Function(List<Media>) onMediaResized;
-
-  const MediaResizingScreen({
-    Key? key,
-    required this.mediaList,
-    required this.onMediaResized,
-  }) : super(key: key);
-
-  @override
-  _MediaResizingScreenState createState() => _MediaResizingScreenState();
-}
-
-class _MediaResizingScreenState extends State<MediaResizingScreen> {
-  final List<Media> _processedMediaList = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _processedMediaList.addAll(widget.mediaList);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Resize Media')),
-      body: ListView.builder(
-        itemCount: widget.mediaList.length,
-        itemBuilder: (context, index) {
-          final media = widget.mediaList[index];
-          return Container(
-            margin: EdgeInsets.all(8.0),
-            child: media.type == MediaType.image
-                ? CropperWidget(
-                    media: media,
-                    onCropped: (croppedFile) {
-                      setState(() {
-                        _processedMediaList[index] = Media(
-                          type: MediaType.image,
-                          file: croppedFile,
-                        );
-                      });
-                    },
-                  )
-                : VideoResizerWidget(
-                    media: media,
-                    onResized: (resizedFile) {
-                      setState(() {
-                        _processedMediaList[index] = Media(
-                          type: MediaType.video,
-                          file: resizedFile,
-                        );
-                      });
-                    },
-                  ),
-          );
-        },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          widget.onMediaResized(_processedMediaList);
-          Navigator.of(context).pop();
-        },
-        child: Icon(Icons.check),
-      ),
-    );
-  }
-}
-
-class CropperWidget extends StatefulWidget {
-  final Media media;
-  final Function(File) onCropped;
-
-  const CropperWidget({
-    Key? key,
-    required this.media,
-    required this.onCropped,
-  }) : super(key: key);
-
-  @override
-  _CropperWidgetState createState() => _CropperWidgetState();
-}
-
-class _CropperWidgetState extends State<CropperWidget> {
-  File? _croppedFile;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _croppedFile != null
-            ? Image.file(_croppedFile!)
-            : Image.file(widget.media.file),
-        ElevatedButton(
-          onPressed: () async {
-            final croppedFile = await ImageCropper().cropImage(
-              sourcePath: widget.media.file.path,
-              aspectRatio: const CropAspectRatio(ratioX: 4, ratioY: 5),
-              uiSettings: [
-                AndroidUiSettings(
-                    toolbarTitle: 'Crop Image',
-                    toolbarColor: Colors.black,
-                    toolbarWidgetColor: Colors.white,
-                    initAspectRatio: CropAspectRatioPreset.original,
-                    lockAspectRatio: true,
-                    hideBottomControls: true),
-                IOSUiSettings(
-                  title: 'Crop Image',
-                ),
-              ],
-            );
-
-            if (croppedFile != null) {
-              setState(() {
-                _croppedFile = File(croppedFile.path);
-                widget.onCropped(_croppedFile!);
-              });
-            }
-          },
-          child: Text('Crop Image'),
-        ),
-      ],
-    );
-  }
-}
-
-class VideoResizerWidget extends StatefulWidget {
-  final Media media;
-  final Function(File) onResized;
-
-  const VideoResizerWidget({
-    Key? key,
-    required this.media,
-    required this.onResized,
-  }) : super(key: key);
-
-  @override
-  _VideoResizerWidgetState createState() => _VideoResizerWidgetState();
-}
-
-class _VideoResizerWidgetState extends State<VideoResizerWidget> {
-  File? _resizedFile;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _resizedFile != null
-            ? Text('Video resized')
-            : Text('Video resizing not implemented yet'),
-        ElevatedButton(
-          onPressed: () {
-            // Implement your video resizing logic here using ffmpeg or similar package.
-            // Once resized, call widget.onResized(resizedFile);
-          },
-          child: Text('Resize Video'),
-        ),
-      ],
     );
   }
 }

@@ -78,30 +78,68 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
     );
 
     if (result != null) {
-      List<Media> mediaList = result.files.map((file) {
+      List<Media> mediaList = [];
+
+      for (var file in result.files) {
         MediaType mediaType = file.extension == 'mp4' || file.extension == 'mov'
             ? MediaType.video
             : MediaType.image;
-        return Media(
+        Media media = Media(
           type: mediaType,
           file: File(file.path!),
         );
-      }).toList();
 
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => MediaResizingScreen(
-            mediaList: mediaList,
-            onMediaResized: (resizedMedia) {
-              setState(() {
-                selectedMedia = resizedMedia;
-              });
-            },
-          ),
-        ),
-      );
+        if (mediaType == MediaType.image) {
+          // Crop the image
+          File? croppedFile = await _cropImage(media.file);
+          if (croppedFile != null) {
+            mediaList.add(Media(type: MediaType.image, file: croppedFile));
+          }
+        } else if (mediaType == MediaType.video) {
+          // Resize the video
+          File? resizedFile = await _resizeVideo(media.file);
+          if (resizedFile != null) {
+            mediaList.add(Media(type: MediaType.video, file: resizedFile));
+          }
+        }
+      }
+
+      // Append the new media to the existing list without replacing it
+      setState(() {
+        selectedMedia.addAll(mediaList);
+      });
     }
+  }
+
+  Future<File?> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      aspectRatio: const CropAspectRatio(ratioX: 4, ratioY: 5),
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Colors.black,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: true,
+          hideBottomControls: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+
+    if (croppedFile != null) {
+      return File(croppedFile.path);
+    }
+    return null;
+  }
+
+  Future<File?> _resizeVideo(File videoFile) async {
+    // Implement your video resizing logic here using ffmpeg or a similar package.
+    // For now, we'll just return the original file as a placeholder.
+    return videoFile;
   }
 
   void removeMedia(int index) {
@@ -407,7 +445,8 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                 Icon(
                                   Icons.add,
                                   size: 60,
-                                  color: Color(0xFFF7F7F7).withOpacity(0.80),
+                                  color:
+                                      const Color(0xFFF7F7F7).withOpacity(0.80),
                                 ),
                                 Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -422,7 +461,7 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                               color: const Color(0xFFF7F7F7)
                                                   .withOpacity(0.80)),
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: 4.h),
                                     Text(
                                       'Best fit 1080 X 1350 (4:5) Portrait/vertical',
                                       style: Theme.of(context)
@@ -433,59 +472,109 @@ class _EventCreationScreenState extends State<EventCreationScreen> {
                                     )
                                   ],
                                 ),
-                                SizedBox(width: 40),
+                                SizedBox(width: 40.w),
                               ],
                             ),
                           ),
                         )
-                      : CarouselSlider(
-                          options: CarouselOptions(
-                            height: 84,
-                            viewportFraction: 0.9,
-                            enableInfiniteScroll: false,
-                            initialPage: 0,
-                          ),
-                          items: selectedMedia.map((media) {
-                            return Builder(
-                              builder: (BuildContext context) {
-                                return Stack(
-                                  children: [
-                                    Container(
-                                      width: 345,
-                                      margin:
-                                          EdgeInsets.symmetric(horizontal: 5.0),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        border: Border.all(
-                                          color: const Color(0xFF373737),
-                                          width: 1,
+                      : Column(
+                          children: [
+                            CarouselSlider(
+                              options: CarouselOptions(
+                                height: 250.h,
+                                viewportFraction: 0.9,
+                                enableInfiniteScroll: false,
+                                initialPage: 0,
+                              ),
+                              items: selectedMedia.map((media) {
+                                return Builder(
+                                  builder: (BuildContext context) {
+                                    return Stack(
+                                      children: [
+                                        Container(
+                                          width: 200.w,
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 5.0.w),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10.r),
+                                            border: Border.all(
+                                              color: const Color(0xFF373737),
+                                              width: 1,
+                                            ),
+                                          ),
+                                          child: media.type == MediaType.image
+                                              ? ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          10.r),
+                                                  child: Image.file(
+                                                    media.file,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                )
+                                              : VideoPlayerWidget(media.file),
                                         ),
-                                      ),
-                                      child: media.type == MediaType.image
-                                          ? Image.file(
-                                              media.file,
-                                              fit: BoxFit.cover,
-                                            )
-                                          : VideoPlayerWidget(media.file),
-                                    ),
-                                    Positioned(
-                                      top: 5,
-                                      right: 5,
-                                      child: IconButton(
-                                        icon: Icon(Icons.close,
-                                            color: Colors.red),
-                                        onPressed: () {
-                                          setState(() {
-                                            selectedMedia.remove(media);
-                                          });
-                                        },
-                                      ),
-                                    ),
-                                  ],
+                                        Positioned(
+                                          top: 5,
+                                          right: 5,
+                                          child: IconButton(
+                                            icon: const Icon(Icons.close,
+                                                color: Colors.red),
+                                            onPressed: () {
+                                              setState(() {
+                                                selectedMedia.remove(media);
+                                              });
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
                                 );
-                              },
-                            );
-                          }).toList(),
+                              }).toList(),
+                            ),
+                            SizedBox(height: 20.h),
+                            GestureDetector(
+                              onTap: pickMedia,
+                              child: Container(
+                                height: 50.h,
+                                width: 145.w,
+                                decoration: BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(12.r)),
+                                  color:
+                                      const Color(0xFFFFFFFF).withOpacity(0.04),
+                                  border: Border.all(
+                                    color: const Color(0xFF373737),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.add,
+                                        color: const Color(0xFFF7F7F7)
+                                            .withOpacity(0.80),
+                                      ),
+                                      SizedBox(width: 8.w),
+                                      Text(
+                                        'Add More',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium
+                                            ?.copyWith(
+                                                color: const Color(0xFFF7F7F7)
+                                                    .withOpacity(0.80)),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                   SizedBox(
                     height: 30.h,
