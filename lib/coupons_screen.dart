@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:spoto/attendees/voucher/screens/voucher_screen.dart';
 import 'package:spoto/utils/theme.dart';
 import 'package:spoto/widgets/coupons_widget.dart';
 
@@ -55,7 +56,11 @@ class CouponsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(10.r)),
           
                   ),
-                  child: ElevatedButton(onPressed: (){}, child:  Text("Apply",style: CustomTheme.theme.textTheme.displayLarge,)),
+                  child: ElevatedButton(onPressed: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (context){
+                      return const VoucherScreen();
+                    }));
+                  }, child:  Text("Apply",style: CustomTheme.theme.textTheme.displayLarge,)),
           
             
                 ),

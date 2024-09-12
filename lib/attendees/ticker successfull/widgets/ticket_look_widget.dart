@@ -50,7 +50,7 @@ class TicketLookWidget extends StatelessWidget {
                             height: 142.h,
                             width: 171.w,
                             child: Center(
-                              child: Image.network('https://s3-alpha-sig.figma.com/img/091f/5752/394c6d43195d598e841f31214efc7d4a?Expires=1725235200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=NW3EbLrwe1lGdpiK5AHXQwjLMY3KpYYKU4QNXAdIClbR1Q0tq8IgL52E2MyIitOoB2YfT9ulk6Ni0uTxINtHUWHm5P7x~VhQx61MqjtZLkxy~HiXk1rg310PrOAtzDxcjSPEMTSDnhExdi9CdoXJ8F3MgwgRuRzVp4WCrcoukDf1F0tynoKFUgFapkSLKCfy94RaeHz5jhuQoy1YCkUwC63c9vSdFoZsO1vYlVXDZjtZgZvy2Gvkx1gmvdY4ifnuJuP23fdCEKbLHhO~5SVhbQ6nPtMWtJ3UMXJQB0L0OyRTkKFGgIbFeP4WfFb-vYMUaJClVhPjz8JOGROb-hJWow__'),
+                              child: Image.asset('./assets/attendies/qr.jpg',fit: BoxFit.cover,)
                             ),
                           ),
                           Text(
