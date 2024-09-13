@@ -35,11 +35,11 @@ class SelectPaymentMethodScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: true,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: false,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first:false,last: true,)
                 ],
               
@@ -56,9 +56,9 @@ class SelectPaymentMethodScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: true,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: false,last: true,),
                 
                 ],
@@ -68,7 +68,7 @@ class SelectPaymentMethodScreen extends StatelessWidget {
             SizedBox(height: 38.h,),
             Center(child: Text("CARDS",style: CustomTheme.theme.textTheme.titleMedium,)),
             SizedBox(height: 20.h,),
-             const AddCardWidget(image:'../assets/auth/card.png'
+             const AddCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',first: true,last: true,),
           Center(child: Text("RECOMMENDED",style: CustomTheme.theme.textTheme.titleMedium,)),
             SizedBox(height: 38.h,),
@@ -80,13 +80,13 @@ class SelectPaymentMethodScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: true,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: false,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: false,last: false,),
-                  const AddCardWidget(image:'../assets/auth/card.png'
+                  const AddCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',first: false,last: true),
                 ],
               
@@ -103,9 +103,9 @@ class SelectPaymentMethodScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: true,last: false,),
-                   PaymentCardWidget(image:'../assets/auth/card.png'
+                   PaymentCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',additionalText: '****4466 | Secured',first: false,last: true,),
                 
                 ],
@@ -114,7 +114,7 @@ class SelectPaymentMethodScreen extends StatelessWidget {
               SizedBox(height: 38.h,),
               Center(child: Text("NETBANKING",style: CustomTheme.theme.textTheme.titleMedium,)),
             SizedBox(height: 20.h,),
-             const AddCardWidget(image:'../assets/auth/card.png'
+             const AddCardWidget(image:'./assets/auth/card.png'
                   , title: 'Personal',first: true,last: true),
               SizedBox(height: 80.h,)
           ],
