@@ -23,7 +23,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: _buildIconContainer(
         icon: Icons.menu,
         onPressed: () {
-          Scaffold.of(context).openDrawer(); // Assuming you have a drawer to open
+          Scaffold.of(context)
+              .openDrawer(); // Assuming you have a drawer to open
         },
       ),
       actions: [
@@ -32,7 +33,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) {
               return ProfileAttendisScreen(
-                userModel: UserModel('Prathap', 'Prathapnair@gmail.com', '8127456948'),
+                userModel:
+                    UserModel('Prathap', 'Prathapnair@gmail.com', '8127456948'),
               );
             }));
           },
@@ -41,7 +43,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 
-  Widget _buildIconContainer({required IconData icon, required VoidCallback onPressed}) {
+  Widget _buildIconContainer(
+      {required IconData icon, required VoidCallback onPressed}) {
     return Container(
       width: 36.w,
       height: 36.h, // Ensure both icons have the same height
@@ -65,7 +68,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => Size.fromHeight(height);
 }
-
 
 class OrganiserPage extends StatefulWidget {
   final OrganiserModel organiserModel;
@@ -95,104 +97,99 @@ class _OrganiserPageState extends State<OrganiserPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: const CustomAppBar(),
-      body:
-               SingleChildScrollView(
-                child: Column(
-                  // mainAxisAlignment: MainAxisAlignment.center,
-                  // crossAxisAlignment: CrossAxisAlignment.center,
+        backgroundColor: Colors.black,
+        appBar: const CustomAppBar(),
+        body: SingleChildScrollView(
+          child: Column(
+            // mainAxisAlignment: MainAxisAlignment.center,
+            // crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 58.r,
+                backgroundImage: NetworkImage(widget.organiserModel.image),
+              ),
+              SizedBox(height: 10.h), // Added spacing between avatar and name
+              Text(
+                widget.organiserModel.name,
+                style: CustomTheme.theme.textTheme.displayLarge,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              OrganiserProfileWidget(
+                events: widget.organiserModel.events,
+                nums: widget.organiserModel.followers,
+                rating: widget.organiserModel.ratings,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              OrganisersSocialLinks(
+                  socialLinks: widget.organiserModel.socialLinks),
+              SizedBox(
+                height: 10.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CircleAvatar(
-                      radius: 58.r,
-                      backgroundImage: NetworkImage(widget.organiserModel.image),
-                    ),
-                    SizedBox(
-                        height: 10.h), // Added spacing between avatar and name
-                    Text(
-                      widget.organiserModel.name,
-                      style: CustomTheme.theme.textTheme.displayLarge,
-                    ),
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                    OrganiserProfileWidget(
-                      events: widget.organiserModel.events,
-                      nums: widget.organiserModel.followers,
-                      rating: widget.organiserModel.ratings,
-                    ),
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                    OrganisersSocialLinks(
-                        socialLinks: widget.organiserModel.socialLinks),
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            height: 50.h,
-                            width: 165.w,
-                            decoration: BoxDecoration(
-                              color: const Color.fromRGBO(166, 122, 235, 1),
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10.r)),
-                            ),
-                            child: ElevatedButton(
-                              onPressed: () {
-                                Navigator.push(context,
-                                    MaterialPageRoute(builder: (context) {
-                                  return const DetailsForYouScreen();
-                                }));
-                              },
-                              style: ButtonStyle(
-                                backgroundColor: MaterialStateProperty.all(
-                                  const Color.fromRGBO(166, 122, 235, 1),
-                                ),
-                              ),
-                              child: Text(
-                                "Follow",
-                                style: CustomTheme.theme.textTheme.displayLarge,
-                              ),
-                            ),
+                    Container(
+                      height: 50.h,
+                      width: 165.w,
+                      decoration: BoxDecoration(
+                        color: const Color.fromRGBO(166, 122, 235, 1),
+                        borderRadius: BorderRadius.all(Radius.circular(10.r)),
+                      ),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                            return const DetailsForYouScreen();
+                          }));
+                        },
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all(
+                            const Color.fromRGBO(166, 122, 235, 1),
                           ),
-                          Container(
-                            height: 50.h,
-                            width: 165.w,
-                            decoration: BoxDecoration(
-                              color: Colors.transparent,
-                              border: Border.all(
-                                color: const Color.fromRGBO(166, 122, 235, 1),
-                                width: 1.w,
-                              ),
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10.r)),
-                            ),
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ButtonStyle(
-                                backgroundColor: MaterialStateProperty.all(
-                                  Colors.transparent,
-                                ),
-                              ),
-                              child: Text(
-                                "Contact",
-                                style: CustomTheme.theme.textTheme.displayLarge,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
+                        child: Text(
+                          "Follow",
+                          style: CustomTheme.theme.textTheme.displayLarge,
+                        ),
                       ),
                     ),
-
-                    const OrganiserTabsWidget()
+                    Container(
+                      height: 50.h,
+                      width: 165.w,
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        border: Border.all(
+                          color: const Color.fromRGBO(166, 122, 235, 1),
+                          width: 1.w,
+                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(10.r)),
+                      ),
+                      child: ElevatedButton(
+                        onPressed: () {},
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all(
+                            Colors.transparent,
+                          ),
+                        ),
+                        child: Text(
+                          "Contact",
+                          style: CustomTheme.theme.textTheme.displayLarge,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
-            ])));
+
+              const OrganiserTabsWidget()
+            ],
+          ),
+        ));
   }
 }
