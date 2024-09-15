@@ -80,13 +80,12 @@ class OrganiserPage extends StatefulWidget {
   State<OrganiserPage> createState() => _OrganiserPageState();
 }
 
-class _OrganiserPageState extends State<OrganiserPage>{
+class _OrganiserPageState extends State<OrganiserPage> {
   late final TabController tabController;
 
   @override
   void initState() {
     super.initState();
-    
   }
 
   @override
@@ -98,128 +97,137 @@ class _OrganiserPageState extends State<OrganiserPage>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: const CustomAppBar(),
-      body: SingleChildScrollView(
-        child: Column(
-          // mainAxisAlignment: MainAxisAlignment.center,
-          // crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              radius: 58.r,
-              backgroundImage: NetworkImage(widget.organiserModel.image),
-            ),
-            SizedBox(height: 10.h), // Added spacing between avatar and name
-            Text(
-              widget.organiserModel.name,
-              style: CustomTheme.theme.textTheme.displayLarge,
-            ),
-            SizedBox(
-              height: 10.h,
-            ),
-            OrganiserProfileWidget(
-              events: widget.organiserModel.events,
-              nums: widget.organiserModel.followers,
-              rating: widget.organiserModel.ratings,
-            ),
-            SizedBox(
-              height: 10.h,
-            ),
-            OrganisersSocialLinks(
-                socialLinks: widget.organiserModel.socialLinks),
-            SizedBox(
-              height: 10.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        backgroundColor: Colors.black,
+        appBar: const CustomAppBar(),
+        body: SingleChildScrollView(
+            child: Column(
+                // mainAxisAlignment: MainAxisAlignment.center,
+                // crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Container(
-                    height: 50.h,
-                    width: 165.w,
-                    decoration: BoxDecoration(
-                      color: const Color.fromRGBO(166, 122, 235, 1),
-                      borderRadius: BorderRadius.all(Radius.circular(10.r)),
+              CircleAvatar(
+                radius: 58.r,
+                backgroundImage: NetworkImage(widget.organiserModel.image),
+              ),
+              SizedBox(height: 10.h), // Added spacing between avatar and name
+              Text(
+                widget.organiserModel.name,
+                style: CustomTheme.theme.textTheme.displayLarge,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              OrganiserProfileWidget(
+                events: widget.organiserModel.events,
+                nums: widget.organiserModel.followers,
+                rating: widget.organiserModel.ratings,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              OrganisersSocialLinks(
+                  socialLinks: widget.organiserModel.socialLinks),
+              SizedBox(
+                height: 10.h,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      height: 50.h,
+                      width: 165.w,
+                      decoration: BoxDecoration(
+                        color: const Color.fromRGBO(166, 122, 235, 1),
+                        borderRadius: BorderRadius.all(Radius.circular(10.r)),
+                      ),
                     ),
-                    SizedBox(height: 10.h), // Added spacing between avatar and name
+                    SizedBox(
+                        height: 10.h), // Added spacing between avatar and name
                     Text(
                       widget.organiserModel.name,
                       style: CustomTheme.theme.textTheme.displayLarge,
                     ),
-                    SizedBox(height: 10.h,),
+                    SizedBox(
+                      height: 10.h,
+                    ),
                     OrganiserProfileWidget(
                       events: widget.organiserModel.events,
                       nums: widget.organiserModel.followers,
                       rating: widget.organiserModel.ratings,
                     ),
-                    SizedBox(height: 10.h,),
-                    OrganisersSocialLinks(socialLinks: widget.organiserModel.socialLinks),
-                    SizedBox(height: 10.h,),
-                  Padding(
-                    padding:  EdgeInsets.symmetric(horizontal: 20.w),
-                    child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                              height: 50.h,
-                              width: 165.w,
-                              decoration: BoxDecoration(
+                    SizedBox(
+                      height: 10.h,
+                    ),
+                    OrganisersSocialLinks(
+                        socialLinks: widget.organiserModel.socialLinks),
+                    SizedBox(
+                      height: 10.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            height: 50.h,
+                            width: 165.w,
+                            decoration: BoxDecoration(
+                              color: const Color.fromRGBO(166, 122, 235, 1),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10.r)),
+                            ),
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.push(context,
+                                    MaterialPageRoute(builder: (context) {
+                                  return const DetailsForYouScreen();
+                                }));
+                              },
+                              style: ButtonStyle(
+                                backgroundColor: MaterialStateProperty.all(
+                                  const Color.fromRGBO(166, 122, 235, 1),
+                                ),
+                              ),
+                              child: Text(
+                                "Follow",
+                                style: CustomTheme.theme.textTheme.displayLarge,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            height: 50.h,
+                            width: 165.w,
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              border: Border.all(
                                 color: const Color.fromRGBO(166, 122, 235, 1),
-                                borderRadius: BorderRadius.all(Radius.circular(10.r)),
+                                width: 1.w,
                               ),
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context){
-                                    return const DetailsForYouScreen();
-                                  }));
-                                },
-                                style: ButtonStyle(
-                                  backgroundColor: WidgetStateProperty.all(
-                                    const Color.fromRGBO(166, 122, 235, 1),
-                                  ),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10.r)),
+                            ),
+                            child: ElevatedButton(
+                              onPressed: () {},
+                              style: ButtonStyle(
+                                backgroundColor: MaterialStateProperty.all(
+                                  Colors.transparent,
                                 ),
-                                child: Text(
-                                  "Follow",
-                                  style: CustomTheme.theme.textTheme.displayLarge,
-                                ),
+                              ),
+                              child: Text(
+                                "Contact",
+                                style: CustomTheme.theme.textTheme.displayLarge,
                               ),
                             ),
-                            Container(
-                              height: 50.h,
-                              width: 165.w,
-                              decoration: BoxDecoration(
-                                color: Colors.transparent,
-                                border: Border.all(
-                                  color: const Color.fromRGBO(166, 122, 235, 1),
-                                  width: 1.w,
-                                ),
-                                borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                              ),
-                              child: ElevatedButton(
-                                onPressed: () {},
-                                style: ButtonStyle(
-                                  backgroundColor: WidgetStateProperty.all(
-                                    Colors.transparent,
-                                  ),
-                                ),
-                                child: Text(
-                                  "Contact",
-                                  style: CustomTheme.theme.textTheme.displayLarge,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                  ),
-                    
-                   const OrganiserTabsWidget()
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const OrganiserTabsWidget()
                   ],
                 ),
               ),
-            );     
-        
-      
-    
+            ])));
   }
 }
