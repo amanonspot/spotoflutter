@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:spoto/attendees/home/widgets/artist_profile_widget.dart';
 import 'package:spoto/attendees/home/widgets/cards_widget.dart';
+import 'package:spoto/attendees/home/widgets/filter_widget.dart';
 import 'package:spoto/widgets/event_card_widget.dart';
 import 'package:spoto/widgets/organizers_card_widget.dart';
 import 'package:spoto/widgets/top_event_card_widget.dart';
@@ -19,10 +20,10 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> {
   final PageController _pageController =
-  PageController(initialPage: 1, viewportFraction: 0.75);
+      PageController(initialPage: 1, viewportFraction: 0.75);
   final int _itemCount = 3;
   String city_name = 'Banglore';
-  List<String> city=[
+  List<String> city = [
     'Delhi NCR',
     'Kolkata',
     'Mumbai',
@@ -94,64 +95,89 @@ class _DashboardState extends State<Dashboard> {
                                 InkWell(
                                   onTap: () {
                                     showModalBottomSheet(
-                                        context: context,
-                                        builder: (context) {
-                                          return SingleChildScrollView(
-                                            child: Container(
-                                              width: 393.w,
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.only(
-                                                    topLeft:
-                                                        Radius.circular(10.r),
-                                                    topRight:
-                                                        Radius.circular(10.r),
-                                                    bottomLeft: Radius.zero,
-                                                    bottomRight: Radius.zero),
-                                                color: const Color.fromRGBO(
-                                                    6, 6, 6, 1),
+                                      showDragHandle: false,
+                                      context: context,
+                                      backgroundColor: Colors.transparent,
+                                      builder: (context) {
+                                        return SingleChildScrollView(
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.only(
+                                                topLeft: Radius.circular(10.r),
+                                                topRight: Radius.circular(10.r),
                                               ),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                children: List.generate(
-                                                  city.length,
-                                                  (i) => GestureDetector(
-                                                    onTap: (){
-                                                      setState(() {
-                                                        city_name = city[i];
-                                                      });
-                                                      Navigator.pop(context);
-                                                    },
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.all(8.0),
-                                                      child: Container(
-                                                        height: 54.h,
-                                                        width: 245.w, 
-                                                        margin: EdgeInsets.only(
-                                                            left: 24.w),
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.all(
-                                                                  Radius.circular(
-                                                                      10.r)),
-                                                          
-                                                          border: Border.all(
-                                                            color: const Color.fromRGBO(
-                                                              55, 55, 55, 1),
-                                                              width: 1
-                                                                  .w), // Fixed border property
-                                                        ),
-                                                        child: Center(
-                                                          child: Text(city[i],style: CustomTheme.theme.textTheme.displayLarge,),
+                                              color: const Color.fromRGBO(
+                                                  6, 6, 6, 1),
+                                            ),
+                                            child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(16.0),
+                                                  child: Text(
+                                                      'Select a city', // Heading before the list
+                                                      style: CustomTheme
+                                                          .theme
+                                                          .textTheme
+                                                          .headlineMedium,
+                                                    ),
+                                                ),
+                                                
+                                                Column(
+                                                  children: List.generate(
+                                                    city.length,
+                                                    (i) => GestureDetector(
+                                                      onTap: () {
+                                                        setState(() {
+                                                          city_name = city[
+                                                              i]; // Update selected city
+                                                        });
+                                                        Navigator.pop(
+                                                            context); // Close modal
+                                                      },
+                                                      child: Padding(
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                vertical: 8.h),
+                                                        child: Container(
+                                                          height: 54.h,
+                                                          width: 345.w,
+                                                          margin:
+                                                              EdgeInsets.symmetric(
+                                                                  horizontal: 24.w),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10.r),
+                                                            border: Border.all(
+                                                              color: const Color
+                                                                  .fromRGBO(55,
+                                                                  55, 55, 1),
+                                                              width: 1.w,
+                                                            ),
+                                                          ),
+                                                          child: Center(
+                                                            child: Text(
+                                                              city[i],
+                                                              style: CustomTheme
+                                                                  .theme
+                                                                  .textTheme
+                                                                  .displayLarge,
+                                                            ),
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
+                                              ],
                                             ),
-                                          );
-                                        });
+                                          ),
+                                        );
+                                      },
+                                    );
                                   },
                                   child: Row(
                                     crossAxisAlignment:
@@ -402,34 +428,7 @@ class _DashboardState extends State<Dashboard> {
               'Top Events',
               style: CustomTheme.theme.textTheme.displayLarge?.copyWith(),
             ),
-            Container(
-              height: 32.h,
-              width: Size.infinite.width,
-              margin: EdgeInsets.only(left: 26.w, top: 8.h),
-              child: ListView.builder(
-                  itemCount: 3,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 32.h,
-                        width: 94.w,
-                        margin: EdgeInsets.only(left: 16.w),
-                        decoration: BoxDecoration(
-                            color: const Color.fromRGBO(22, 22, 22, 1),
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10.r)),
-                            border: Border(
-                                bottom: BorderSide(
-                              color: const Color.fromRGBO(166, 122, 235, 1),
-                              width: 1.5.w,
-                            ))),
-                        child: const Center(child: Text("Comedy Clubs")),
-                      ),
-                    );
-                  }),
-            ),
+            const FilterListView(),
             SizedBox(
               height: 35.h,
             ),
@@ -512,34 +511,7 @@ class _DashboardState extends State<Dashboard> {
               'Explore All Events',
               style: CustomTheme.theme.textTheme.displayLarge?.copyWith(),
             ),
-            Container(
-              height: 32.h,
-              width: Size.infinite.width,
-              margin: EdgeInsets.only(left: 26.w, top: 8.h),
-              child: ListView.builder(
-                  itemCount: 5,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 32.h,
-                        width: 94.w,
-                        margin: EdgeInsets.only(left: 16.w),
-                        decoration: BoxDecoration(
-                            color: const Color.fromRGBO(22, 22, 22, 1),
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10.r)),
-                            border: Border(
-                                bottom: BorderSide(
-                              color: const Color.fromRGBO(166, 122, 235, 1),
-                              width: 1.5.w,
-                            ))),
-                        child: const Center(child: Text("Comedy Clubs")),
-                      ),
-                    );
-                  }),
-            ),
+            const FilterListView(),
             SizedBox(
               height: 35.h,
             ),
