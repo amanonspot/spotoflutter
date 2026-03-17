@@ -4,7 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../cubit/property_owner_cubit.dart';
-import 'property_listing_preview_screen.dart';
+import 'owner_dashboard_screen.dart';
+import '../widgets/owner_motion.dart';
+import '../widgets/owner_premium_loader.dart';
+import '../widgets/owner_responsive.dart';
+import '../widgets/owner_sticky_bottom_nav.dart';
 
 class PropertyUnderReviewScreen extends StatelessWidget {
   const PropertyUnderReviewScreen({super.key});
@@ -18,10 +22,32 @@ class PropertyUnderReviewScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<PropertyOwnerCubit, PropertyOwnerState>(
           builder: (context, state) {
+            if (state.loadingState != OwnerFlowLoadingState.loaded) {
+              return Padding(
+                padding: EdgeInsets.fromLTRB(
+                  OwnerResponsive.gutter(context),
+                  10.h,
+                  OwnerResponsive.gutter(context),
+                  OwnerResponsive.stickyBottomInset(context),
+                ),
+                child: const Column(
+                  children: [
+                    OwnerShimmerBox(height: 48, radius: 14),
+                    SizedBox(height: 18),
+                    OwnerShimmerBox(height: 26, width: 220),
+                    SizedBox(height: 12),
+                    OwnerShimmerBox(height: 18, width: 180),
+                    SizedBox(height: 20),
+                    OwnerShimmerBox(height: 320, radius: 18),
+                  ],
+                ),
+              );
+            }
             final listing = state.currentListing;
             if (listing == null) {
               return const Center(
-                child: Text('No listing found', style: TextStyle(color: Colors.white)),
+                child: Text('No listing found',
+                    style: TextStyle(color: Colors.white)),
               );
             }
             return Container(
@@ -33,16 +59,23 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                 ),
               ),
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 120.h),
+                padding: EdgeInsets.fromLTRB(
+                  OwnerResponsive.gutter(context),
+                  10.h,
+                  OwnerResponsive.gutter(context),
+                  OwnerResponsive.stickyBottomInset(context),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Row(
+                    OwnerEntrance(
+                      child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _CircleButton(
                           icon: Icons.arrow_back_ios_new,
-                          onTap: () => context.go('/organizerDashboard'),
+                          onTap: () =>
+                              context.go(OwnerDashboardScreen.routeName),
                         ),
                         _CircleButton(
                           icon: Icons.person_outline,
@@ -50,28 +83,40 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                    ),
                     SizedBox(height: 16.h),
-                    const Icon(Icons.hourglass_top, color: Colors.white, size: 56),
+                    const OwnerEntrance(
+                      delay: Duration(milliseconds: 60),
+                      child: Icon(Icons.hourglass_top, color: Colors.white, size: 56),
+                    ),
                     SizedBox(height: 18.h),
-                    Text(
-                      'Property is under Review',
-                      key: const Key('under_review_title'),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 36.sp.clamp(24, 36),
+                    OwnerEntrance(
+                      delay: const Duration(milliseconds: 120),
+                      child: Text(
+                        'Property is under Review',
+                        key: const Key('under_review_title'),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: OwnerResponsive.text(32, min: 24, max: 36),
+                        ),
                       ),
                     ),
                     SizedBox(height: 6.h),
-                    Text(
-                      'Usually Takes 30 mins',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 24.sp.clamp(15, 24),
+                    OwnerEntrance(
+                      delay: const Duration(milliseconds: 160),
+                      child: Text(
+                        'Usually Takes 30 mins',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: OwnerResponsive.text(18, min: 14, max: 22),
+                        ),
                       ),
                     ),
                     SizedBox(height: 20.h),
-                    Container(
+                    OwnerEntrance(
+                      delay: const Duration(milliseconds: 220),
+                      child: Container(
                       decoration: BoxDecoration(
                         color: const Color(0xFF121319),
                         borderRadius: BorderRadius.circular(18.r),
@@ -79,14 +124,12 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
-                            child: Image.asset(
-                              listing.imagePath,
-                              height: 300.h,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                            ),
+                          OwnerFadeInMediaImage(
+                            mediaItem: listing.coverMedia,
+                            height: 300.h,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                            borderRadius: 18.r,
                           ),
                           Padding(
                             padding: EdgeInsets.all(14.w),
@@ -98,7 +141,8 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                                   style: TextStyle(
                                     color: const Color(0xFFA67AEB),
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 18.sp.clamp(13, 18),
+                                    fontSize: OwnerResponsive.text(16,
+                                        min: 12, max: 18),
                                   ),
                                 ),
                                 SizedBox(height: 4.h),
@@ -107,13 +151,18 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 29.sp.clamp(18, 29),
+                                    fontSize: OwnerResponsive.text(24,
+                                        min: 18, max: 28),
                                   ),
                                 ),
                                 SizedBox(height: 4.h),
                                 Text(
                                   listing.locality,
-                                  style: TextStyle(color: Colors.white70, fontSize: 22.sp.clamp(13, 22)),
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: OwnerResponsive.text(16,
+                                        min: 12, max: 20),
+                                  ),
                                 ),
                                 SizedBox(height: 8.h),
                                 Text(
@@ -121,28 +170,36 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                                   style: TextStyle(
                                     color: const Color(0xFFA8ED39),
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 24.sp.clamp(15, 24),
+                                    fontSize: OwnerResponsive.text(18,
+                                        min: 14, max: 22),
                                   ),
                                 ),
                                 SizedBox(height: 2.h),
                                 Text(
                                   '\u20B9${listing.deposit} Deposit',
-                                  style: TextStyle(color: Colors.white54, fontSize: 22.sp.clamp(13, 22)),
+                                  style: TextStyle(
+                                    color: Colors.white54,
+                                    fontSize: OwnerResponsive.text(16,
+                                        min: 12, max: 20),
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                         ],
                       ),
-                    ),
+                    )),
                     SizedBox(height: 16.h),
-                    Row(
+                    OwnerEntrance(
+                      delay: const Duration(milliseconds: 280),
+                      child: Row(
                       children: [
                         Expanded(
                           child: _PrimaryGhostButton(
                             key: const Key('review_listing_button'),
-                            label: 'Review Listing',
-                            onTap: () => context.go(PropertyListingPreviewScreen.routeName),
+                            label: 'Go To Home',
+                            onTap: () =>
+                                context.go(OwnerDashboardScreen.routeName),
                           ),
                         ),
                         SizedBox(width: 12.w),
@@ -151,12 +208,15 @@ class PropertyUnderReviewScreen extends StatelessWidget {
                             label: 'Need help?',
                             onTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Support will be available in the next phase.')),
+                                const SnackBar(
+                                    content: Text(
+                                        'Support will be available in the next phase.')),
                               );
                             },
                           ),
                         ),
                       ],
+                    ),
                     ),
                   ],
                 ),
@@ -165,12 +225,14 @@ class PropertyUnderReviewScreen extends StatelessWidget {
           },
         ),
       ),
+      bottomNavigationBar: const OwnerStickyBottomNav(selectedIndex: 2),
     );
   }
 }
 
 class _PrimaryGhostButton extends StatelessWidget {
-  const _PrimaryGhostButton({super.key, required this.label, required this.onTap});
+  const _PrimaryGhostButton(
+      {super.key, required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;
@@ -183,7 +245,8 @@ class _PrimaryGhostButton extends StatelessWidget {
         foregroundColor: Colors.white,
         side: const BorderSide(color: Colors.white30),
         backgroundColor: const Color(0xFF2B2447),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
         padding: EdgeInsets.symmetric(vertical: 12.h),
       ),
       child: Text(

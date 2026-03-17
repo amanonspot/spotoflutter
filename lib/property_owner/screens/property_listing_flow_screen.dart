@@ -3,9 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:pinput/pinput.dart';
 
 import '../cubit/property_owner_cubit.dart';
+import '../widgets/owner_motion.dart';
+import '../widgets/owner_premium_loader.dart';
+import 'owner_dashboard_screen.dart';
 import 'property_under_review_screen.dart';
+import '../widgets/owner_responsive.dart';
 
 class PropertyListingFlowScreen extends StatefulWidget {
   const PropertyListingFlowScreen({super.key});
@@ -13,7 +18,8 @@ class PropertyListingFlowScreen extends StatefulWidget {
   static const String routeName = '/owner/listing';
 
   @override
-  State<PropertyListingFlowScreen> createState() => _PropertyListingFlowScreenState();
+  State<PropertyListingFlowScreen> createState() =>
+      _PropertyListingFlowScreenState();
 }
 
 class _PropertyListingFlowScreenState extends State<PropertyListingFlowScreen> {
@@ -39,93 +45,193 @@ class _PropertyListingFlowScreenState extends State<PropertyListingFlowScreen> {
     }
   }
 
+  void _handleBackNavigation(PropertyOwnerState state) {
+    final cubit = context.read<PropertyOwnerCubit>();
+    if (state.currentStep > 0) {
+      cubit.previousStep();
+      return;
+    }
+    if (Navigator.of(context).canPop()) {
+      context.pop();
+      return;
+    }
+    context.go(OwnerDashboardScreen.routeName);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final horizontal = OwnerResponsive.gutter(context);
     return Scaffold(
       backgroundColor: Colors.black,
-      body: SafeArea(
-        child: BlocBuilder<PropertyOwnerCubit, PropertyOwnerState>(
-          builder: (context, state) {
-            final canProceed = context.read<PropertyOwnerCubit>().canProceedFromStep(state.currentStep);
-            if (_keywordController.text != state.draft.customKeywordInput) {
-              _keywordController.value = _keywordController.value.copyWith(
-                text: state.draft.customKeywordInput,
-                selection: TextSelection.collapsed(offset: state.draft.customKeywordInput.length),
-              );
-            }
-            return Column(
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => context.pop(),
-                        icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+      body: BlocBuilder<PropertyOwnerCubit, PropertyOwnerState>(
+        builder: (context, state) {
+          return PopScope<void>(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop) {
+                return;
+              }
+              _handleBackNavigation(state);
+            },
+            child: SafeArea(
+              child: () {
+                if (state.loadingState != OwnerFlowLoadingState.loaded) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: 14.h),
+                    child: const Column(
+                      children: [
+                        OwnerShimmerBox(height: 42, radius: 12),
+                        SizedBox(height: 14),
+                        OwnerShimmerBox(height: 8, radius: 4),
+                        SizedBox(height: 18),
+                        OwnerShimmerBox(height: 130, radius: 16),
+                        SizedBox(height: 12),
+                        OwnerShimmerBox(height: 130, radius: 16),
+                        SizedBox(height: 12),
+                        OwnerShimmerBox(height: 130, radius: 16),
+                      ],
+                    ),
+                  );
+                }
+                if (_keywordController.text != state.draft.customKeywordInput) {
+                  _keywordController.value = _keywordController.value.copyWith(
+                    text: state.draft.customKeywordInput,
+                    selection: TextSelection.collapsed(
+                      offset: state.draft.customKeywordInput.length,
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            key: const Key('property_form_back_button'),
+                            onPressed: () => _handleBackNavigation(state),
+                            icon: const Icon(
+                              Icons.arrow_back_ios_new,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              'SPOTO - List Your Property',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: OwnerResponsive.text(16, min: 13, max: 18),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        'SPOTO - List Your Property',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18.sp.clamp(14, 18),
-                          fontWeight: FontWeight.w700,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: horizontal),
+                      child: LinearProgressIndicator(
+                        value: (state.currentStep + 1) / PropertyOwnerCubit.totalSteps,
+                        minHeight: 6.h,
+                        backgroundColor: const Color(0xFF272A33),
+                        color: const Color(0xFFA8ED39),
+                      ),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(horizontal, 18.h, horizontal, 18.h),
+                        child: OwnerEntrance(
+                          key: ValueKey<int>(state.currentStep),
+                          child: _stepContent(context, state),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: LinearProgressIndicator(
-                    value: (state.currentStep + 1) / PropertyOwnerCubit.totalSteps,
-                    minHeight: 6.h,
-                    backgroundColor: const Color(0xFF272A33),
-                    color: const Color(0xFFA8ED39),
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(24.w, 22.h, 24.w, 24.h),
-                    child: _stepContent(context, state),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 22.h),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      key: const Key('property_next_button'),
-                      onPressed: canProceed
-                          ? () {
-                              final cubit = context.read<PropertyOwnerCubit>();
-                              if (state.currentStep == PropertyOwnerCubit.totalSteps - 1) {
-                                final success = cubit.submitListing();
-                                if (success) {
-                                  context.go(PropertyUnderReviewScreen.routeName);
+                    ),
+                  ],
+                );
+              }(),
+            ),
+          );
+        },
+      ),
+      bottomNavigationBar: BlocBuilder<PropertyOwnerCubit, PropertyOwnerState>(
+        builder: (context, state) {
+          final canProceed = context
+              .read<PropertyOwnerCubit>()
+              .canProceedFromStep(state.currentStep);
+          final isFinalStep = state.currentStep == PropertyOwnerCubit.totalSteps - 1;
+          final ctaLabel = isFinalStep
+              ? (!state.ownerOtpSent
+                  ? 'Send OTP'
+                  : (!state.ownerOtpVerified ? 'Verify & Post' : 'Post For Review'))
+              : 'Next';
+          return SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(horizontal, 6.h, horizontal, 6.h),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  key: const Key('property_next_button'),
+                  onPressed: canProceed
+                      ? () {
+                          final cubit = context.read<PropertyOwnerCubit>();
+                          if (isFinalStep) {
+                            if (!state.ownerOtpSent) {
+                              final sent = cubit.requestOwnerOtp();
+                              if (sent) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'OTP sent. For review build, enter any 4 digits.',
+                                    ),
+                                  ),
+                                );
+                              }
+                              return;
+                            }
+                            if (!state.ownerOtpVerified) {
+                              final verified = cubit.verifyOwnerOtp();
+                              if (!verified) {
+                                final hint = cubit.state.securityHint;
+                                if (hint != null && hint.isNotEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(hint)),
+                                  );
                                 }
                                 return;
                               }
-                              cubit.nextStep();
                             }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFA67AEB),
-                        disabledBackgroundColor: const Color(0xFF595959),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
-                        padding: EdgeInsets.symmetric(vertical: 14.h),
-                      ),
-                      child: Text(
-                        state.currentStep == PropertyOwnerCubit.totalSteps - 1 ? 'Submit' : 'Next',
-                        style: TextStyle(fontSize: 16.sp.clamp(14, 16), fontWeight: FontWeight.w700),
-                      ),
+                            final success = cubit.submitListing();
+                            if (success) {
+                              context.go(PropertyUnderReviewScreen.routeName);
+                            }
+                            return;
+                          }
+                          cubit.nextStep();
+                        }
+                      : null,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFA67AEB),
+                    disabledBackgroundColor: const Color(0xFF595959),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.r)),
+                    padding: EdgeInsets.symmetric(vertical: 14.h),
+                  ),
+                  child: Text(
+                    ctaLabel,
+                    style: TextStyle(
+                      fontSize: OwnerResponsive.text(17, min: 15, max: 18),
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -280,60 +386,156 @@ class _MediaAndKeywordStep extends StatelessWidget {
       children: [
         _StepTitle(title: 'Cover + Keywords'),
         SizedBox(height: 16.h),
-        Text('Cover', style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.w700)),
-        SizedBox(height: 10.h),
-        SizedBox(
-          height: 140.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: state.draft.imagePaths.length,
-            separatorBuilder: (_, __) => SizedBox(width: 10.w),
-            itemBuilder: (context, index) {
-              final selected = state.draft.coverImageIndex == index;
-              return GestureDetector(
-                onTap: () => cubit.setCoverImage(index),
-                child: Stack(
-                  children: [
-                    Container(
-                      width: 140.w,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(
-                          color: selected ? const Color(0xFFA8ED39) : Colors.white54,
-                          width: selected ? 2 : 1,
-                        ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12.r),
-                        child: Image.asset(state.draft.imagePaths[index], fit: BoxFit.cover),
-                      ),
-                    ),
-                    Positioned(
-                      top: 4,
-                      right: 4,
-                      child: GestureDetector(
-                        onTap: () => cubit.removeImageAt(index),
-                        child: Container(
-                          width: 20.w,
-                          height: 20.w,
-                          decoration: const BoxDecoration(color: Colors.black87, shape: BoxShape.circle),
-                          child: const Icon(Icons.close, size: 14, color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+        GestureDetector(
+          key: const Key('add_property_photos_button'),
+          onTap: () async {
+            final result = await cubit.pickImagesFromGallery();
+            if (!context.mounted) {
+              return;
+            }
+            if (result.message != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(result.message!)),
               );
-            },
+            }
+          },
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            decoration: BoxDecoration(
+              color: const Color(0xFF121319),
+              borderRadius: BorderRadius.circular(18.r),
+              border: Border.all(color: Colors.white60),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 42.w,
+                  height: 42.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(color: Colors.white60),
+                  ),
+                  child: const Icon(Icons.add, color: Colors.white70),
+                ),
+                SizedBox(width: 14.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Add Property Photos',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22.sp.clamp(16, 22),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        'Best fit 1080 x 1350 (4:5). Up to ${PropertyOwnerCubit.maxMediaCount} photos.',
+                        style: TextStyle(
+                          color: Colors.white60,
+                          fontSize: 14.sp.clamp(12, 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Text(
+          'Cover',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20.sp.clamp(15, 22),
+            fontWeight: FontWeight.w700,
           ),
         ),
         SizedBox(height: 10.h),
-        OutlinedButton(
-          onPressed: cubit.addSampleImage,
-          child: const Text('Add sample photo'),
-        ),
+        if (state.draft.mediaItems.isEmpty)
+          Container(
+            key: const Key('property_media_empty_state'),
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(color: Colors.white38),
+              color: const Color(0xFF101216),
+            ),
+            child: Text(
+              'No property photos added yet. Tap "Add Property Photos" to upload.',
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 15.sp.clamp(13, 17),
+              ),
+            ),
+          )
+        else
+          SizedBox(
+            height: 168.h,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: state.draft.mediaItems.length,
+              separatorBuilder: (_, __) => SizedBox(width: 10.w),
+              itemBuilder: (context, index) {
+                final selected = state.draft.coverImageIndex == index;
+                final mediaItem = state.draft.mediaItems[index];
+                return GestureDetector(
+                  key: Key('property_media_card_$index'),
+                  onTap: () => cubit.setCoverImage(index),
+                  child: Stack(
+                    children: [
+                      Container(
+                        width: 150.w,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: selected
+                                ? const Color(0xFFA8ED39)
+                                : Colors.white54,
+                            width: selected ? 2 : 1,
+                          ),
+                        ),
+                        child: OwnerFadeInMediaImage(
+                          mediaItem: mediaItem,
+                          fit: BoxFit.cover,
+                          height: 168.h,
+                          width: 150.w,
+                          borderRadius: 12.r,
+                        ),
+                      ),
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: GestureDetector(
+                          onTap: () => cubit.removeImageAt(index),
+                          child: Container(
+                            width: 24.w,
+                            height: 24.w,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFA8ED39),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.close, size: 16, color: Colors.black),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
         SizedBox(height: 18.h),
-        Text('Add keyword', style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.w700)),
+        Text('Add keyword',
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w700)),
         SizedBox(height: 10.h),
         Wrap(
           spacing: 10.w,
@@ -360,11 +562,16 @@ class _MediaAndKeywordStep extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(keyword, style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 12.sp)),
+                  Text(keyword,
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12.sp)),
                   SizedBox(width: 5.w),
                   GestureDetector(
                     onTap: () => cubit.removeKeyword(keyword),
-                    child: const Icon(Icons.close, size: 14, color: Colors.black87),
+                    child: const Icon(Icons.close,
+                        size: 14, color: Colors.black87),
                   ),
                 ],
               ),
@@ -372,7 +579,11 @@ class _MediaAndKeywordStep extends StatelessWidget {
           }).toList(),
         ),
         SizedBox(height: 18.h),
-        Text('Add custom keyword', style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.w700)),
+        Text('Add custom keyword',
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w700)),
         SizedBox(height: 8.h),
         Row(
           children: [
@@ -381,7 +592,10 @@ class _MediaAndKeywordStep extends StatelessWidget {
                 key: const Key('custom_keyword_input'),
                 controller: keywordController,
                 onChanged: cubit.setCustomKeywordInput,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: _ownerInputFontSize(),
+                ),
                 decoration: _inputDecoration('ITPL'),
               ),
             ),
@@ -441,7 +655,10 @@ class _PricingStep extends StatelessWidget {
           keyboardType: TextInputType.number,
           onChanged: cubit.updateMonthlyRent,
           initialValue: state.draft.monthlyRent,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Monthly Rent (\u20B9)'),
         ),
         SizedBox(height: 14.h),
@@ -449,7 +666,10 @@ class _PricingStep extends StatelessWidget {
           keyboardType: TextInputType.number,
           onChanged: cubit.updateSecurityDeposit,
           initialValue: state.draft.securityDeposit,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Security Deposit (\u20B9)'),
         ),
         SizedBox(height: 14.h),
@@ -457,15 +677,21 @@ class _PricingStep extends StatelessWidget {
           onTap: state.draft.moveInImmediately ? null : onPickDate,
           child: AbsorbPointer(
             child: TextFormField(
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: _ownerInputFontSize(),
+              ),
               decoration: _inputDecoration('Available to Move In: $dateText'),
             ),
           ),
         ),
         SizedBox(height: 10.h),
         OutlinedButton(
-          onPressed: () => cubit.setMoveInImmediately(!state.draft.moveInImmediately),
-          child: Text(state.draft.moveInImmediately ? 'Immediately selected' : 'Immediately'),
+          onPressed: () =>
+              cubit.setMoveInImmediately(!state.draft.moveInImmediately),
+          child: Text(state.draft.moveInImmediately
+              ? 'Immediately selected'
+              : 'Immediately'),
         ),
       ],
     );
@@ -493,7 +719,10 @@ class _LocationVerificationStep extends StatelessWidget {
               TextFormField(
                 onChanged: cubit.updateSearchArea,
                 initialValue: state.draft.searchArea,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: _ownerInputFontSize(),
+                ),
                 decoration: _inputDecoration('Search for area, street name...'),
               ),
               SizedBox(height: 12.h),
@@ -514,16 +743,33 @@ class _LocationVerificationStep extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(color: const Color(0xFFA8ED39)),
-                  image: const DecorationImage(
-                    image: AssetImage('assets/auth/temp_image.png'),
-                    fit: BoxFit.cover,
-                  ),
                 ),
-                alignment: Alignment.bottomRight,
-                padding: EdgeInsets.all(10.w),
-                child: const CircleAvatar(
-                  backgroundColor: Colors.black87,
-                  child: Icon(Icons.gps_fixed, color: Colors.white),
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14.r),
+                      child: Image.asset(
+                        'assets/property/map_preview.png',
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        height: double.infinity,
+                        errorBuilder: (_, __, ___) => Image.asset(
+                          'assets/auth/temp_image.png',
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      right: 10.w,
+                      bottom: 10.h,
+                      child: const CircleAvatar(
+                        backgroundColor: Colors.black87,
+                        child: Icon(Icons.gps_fixed, color: Colors.white),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -533,45 +779,155 @@ class _LocationVerificationStep extends StatelessWidget {
         TextFormField(
           onChanged: cubit.updateFlatAddress,
           initialValue: state.draft.flatAddress,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Flat, House No., Building, Apartment'),
         ),
         SizedBox(height: 12.h),
         TextFormField(
           onChanged: cubit.updateStreetArea,
           initialValue: state.draft.streetArea,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Street, Locality, Area'),
         ),
         SizedBox(height: 12.h),
         TextFormField(
           onChanged: cubit.updateLandmark,
           initialValue: state.draft.landmark,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Landmark'),
         ),
         SizedBox(height: 12.h),
         TextFormField(
           onChanged: cubit.updateGoogleMapsLink,
           initialValue: state.draft.googleMapsLink,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Google Maps Location Link'),
         ),
         SizedBox(height: 12.h),
-        TextFormField(
-          onChanged: cubit.updateOwnerDocName,
-          initialValue: state.draft.ownerDocName,
-          style: const TextStyle(color: Colors.white),
-          decoration: _inputDecoration('Owner Verification Document'),
+        Text(
+          'Upload Verification Document',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20.sp.clamp(16, 22),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        GestureDetector(
+          key: const Key('upload_owner_document_button'),
+          onTap: () => _showOwnerDocPicker(context, cubit),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+            decoration: BoxDecoration(
+              color: const Color(0xFF121319),
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(color: Colors.white54),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 34.w,
+                  height: 34.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(color: Colors.white54),
+                  ),
+                  child: const Icon(Icons.add, color: Colors.white70),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    state.draft.ownerDocName.isEmpty
+                        ? 'Add Electricity Bill, Wifi Bill etc...'
+                        : state.draft.ownerDocName,
+                    style: TextStyle(
+                      color: state.draft.ownerDocName.isEmpty
+                          ? Colors.white54
+                          : Colors.white,
+                      fontSize: _ownerPlaceholderFontSize(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
         SizedBox(height: 12.h),
         TextFormField(
           onChanged: cubit.updateEmployeeCode,
           initialValue: state.draft.employeeCode,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
           decoration: _inputDecoration('Employee Code (if listed by SPOTO)'),
         ),
       ],
+    );
+  }
+
+  Future<void> _showOwnerDocPicker(
+    BuildContext context,
+    PropertyOwnerCubit cubit,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF111217),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  key: const Key('owner_doc_pick_gallery'),
+                  leading: const Icon(Icons.photo_library, color: Colors.white),
+                  title: const Text('Choose From Gallery',
+                      style: TextStyle(color: Colors.white)),
+                  onTap: () async {
+                    Navigator.of(sheetContext).pop();
+                    final result = await cubit.pickOwnerDocumentFromGallery();
+                    if (!context.mounted || result.message == null) {
+                      return;
+                    }
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(result.message!)));
+                  },
+                ),
+                ListTile(
+                  key: const Key('owner_doc_pick_files'),
+                  leading: const Icon(Icons.insert_drive_file, color: Colors.white),
+                  title: const Text('Choose From Files',
+                      style: TextStyle(color: Colors.white)),
+                  onTap: () async {
+                    Navigator.of(sheetContext).pop();
+                    final result = await cubit.pickOwnerDocumentFromFiles();
+                    if (!context.mounted || result.message == null) {
+                      return;
+                    }
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(result.message!)));
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -584,25 +940,178 @@ class _OwnerContactStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<PropertyOwnerCubit>();
+    final showOtpStep = state.ownerOtpSent && !state.ownerOtpVerified;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _StepTitle(title: 'Owner Details'),
         SizedBox(height: 14.h),
+        Text(
+          'Owner Name',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20.sp.clamp(16, 22),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: 8.h),
         TextFormField(
           onChanged: cubit.updateOwnerName,
           initialValue: state.draft.ownerName,
-          style: const TextStyle(color: Colors.white),
-          decoration: _inputDecoration('Owner Name'),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: _ownerInputFontSize(),
+          ),
+          decoration: _inputDecoration('Enter Full Name'),
         ),
         SizedBox(height: 12.h),
-        TextFormField(
-          keyboardType: TextInputType.phone,
-          onChanged: cubit.updatePhoneNumber,
-          initialValue: state.draft.phoneNumber,
-          style: const TextStyle(color: Colors.white),
-          decoration: _inputDecoration('Phone Number (+91)'),
+        Text(
+          'Phone Number',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20.sp.clamp(16, 22),
+            fontWeight: FontWeight.w700,
+          ),
         ),
+        SizedBox(height: 8.h),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 2.h),
+          decoration: BoxDecoration(
+            color: const Color(0xFF121319),
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: Colors.white54),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF44454A),
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  '🇮🇳  +91',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20.sp.clamp(14, 22),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: TextFormField(
+                  key: const Key('owner_phone_input'),
+                  keyboardType: TextInputType.phone,
+                  onChanged: cubit.updatePhoneNumber,
+                  initialValue: state.draft.phoneNumber,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: _ownerInputFontSize(),
+                  ),
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    hintText: 'Enter mobile number',
+                    hintStyle: TextStyle(
+                      color: Colors.white54,
+                      fontSize: _ownerPlaceholderFontSize(),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (showOtpStep) ...[
+          SizedBox(height: 24.h),
+          Align(
+            alignment: Alignment.center,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 360.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    'To confirm your listing please enter the OTP sent to your phone number',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white60,
+                      fontSize: _ownerHelperFontSize(),
+                    ),
+                  ),
+                  SizedBox(height: 6.h),
+                  Text(
+                    cubit.maskedOwnerPhone(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white54,
+                      fontSize: _ownerHelperFontSize(),
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  Pinput(
+                    key: const Key('owner_otp_input'),
+                    length: 4,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    keyboardType: TextInputType.number,
+                    onChanged: cubit.updateOwnerOtpInput,
+                    defaultPinTheme: PinTheme(
+                      width: 62.w.clamp(56.0, 68.0).toDouble(),
+                      height: 62.w.clamp(56.0, 68.0).toDouble(),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF101216),
+                        borderRadius: BorderRadius.circular(14.r),
+                        border: Border.all(color: Colors.white24),
+                      ),
+                      textStyle: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22.sp.clamp(18, 24).toDouble(),
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 18.h),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      key: const Key('owner_resend_otp_button'),
+                      onPressed: state.ownerOtpResendSeconds == 0
+                          ? () {
+                              final resent = cubit.resendOwnerOtp();
+                              if (!resent) {
+                                return;
+                              }
+                            }
+                          : null,
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Color(0xFFA8ED39)),
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                      ),
+                      child: Text(
+                        state.ownerOtpResendSeconds == 0
+                            ? 'Resend link'
+                            : 'Resend in ${state.ownerOtpResendSeconds}s',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: _ownerHelperFontSize(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 22.h),
+                  Text(
+                    'By continuing you agree to our Terms of service, privacy policy, content policy',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white54,
+                      fontSize: _ownerHelperFontSize(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -648,7 +1157,11 @@ class _SectionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 16.sp)),
+          Text(title,
+              style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16.sp)),
           SizedBox(height: 10.h),
           child,
         ],
@@ -677,7 +1190,8 @@ class _ChoiceChipTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFA8ED39) : const Color(0xFF161920),
           borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(color: selected ? Colors.transparent : Colors.white24),
+          border:
+              Border.all(color: selected ? Colors.transparent : Colors.white24),
         ),
         child: Text(
           label,
@@ -714,7 +1228,8 @@ class _SelectionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFA8ED39) : const Color(0xFF14161C),
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: selected ? Colors.transparent : Colors.white54),
+          border:
+              Border.all(color: selected ? Colors.transparent : Colors.white54),
         ),
         child: Center(
           child: Text(
@@ -734,9 +1249,14 @@ class _SelectionCard extends StatelessWidget {
 InputDecoration _inputDecoration(String hint) {
   return InputDecoration(
     hintText: hint,
-    hintStyle: const TextStyle(color: Colors.white54),
+    hintStyle: TextStyle(
+      color: Colors.white54,
+      fontSize: _ownerPlaceholderFontSize(),
+      fontWeight: FontWeight.w500,
+    ),
     filled: true,
     fillColor: const Color(0xFF121319),
+    contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14.r),
       borderSide: const BorderSide(color: Colors.white54),
@@ -747,3 +1267,9 @@ InputDecoration _inputDecoration(String hint) {
     ),
   );
 }
+
+double _ownerInputFontSize() => 16.sp.clamp(16, 18).toDouble();
+
+double _ownerPlaceholderFontSize() => 14.sp.clamp(14, 16).toDouble();
+
+double _ownerHelperFontSize() => 14.sp.clamp(12, 16).toDouble();

@@ -1,3 +1,5 @@
+import 'property_media_item.dart';
+
 class PropertyListingDraft {
   const PropertyListingDraft({
     this.propertyType,
@@ -7,7 +9,7 @@ class PropertyListingDraft {
     this.amenities = const <String>{},
     this.keywords = const <String>{},
     this.customKeywordInput = '',
-    this.imagePaths = const <String>['assets/auth/temp_image.png'],
+    this.mediaItems = const <PropertyMediaItem>[],
     this.coverImageIndex = 0,
     this.propertySize = 1200,
     this.monthlyRent = '',
@@ -21,6 +23,7 @@ class PropertyListingDraft {
     this.landmark = '',
     this.googleMapsLink = '',
     this.ownerDocName = '',
+    this.ownerDocPath = '',
     this.employeeCode = '',
     this.ownerName = '',
     this.phoneNumber = '',
@@ -33,7 +36,7 @@ class PropertyListingDraft {
   final Set<String> amenities;
   final Set<String> keywords;
   final String customKeywordInput;
-  final List<String> imagePaths;
+  final List<PropertyMediaItem> mediaItems;
   final int coverImageIndex;
   final double propertySize;
   final String monthlyRent;
@@ -47,6 +50,7 @@ class PropertyListingDraft {
   final String landmark;
   final String googleMapsLink;
   final String ownerDocName;
+  final String ownerDocPath;
   final String employeeCode;
   final String ownerName;
   final String phoneNumber;
@@ -67,7 +71,7 @@ class PropertyListingDraft {
     Set<String>? amenities,
     Set<String>? keywords,
     String? customKeywordInput,
-    List<String>? imagePaths,
+    List<PropertyMediaItem>? mediaItems,
     int? coverImageIndex,
     double? propertySize,
     String? monthlyRent,
@@ -82,6 +86,7 @@ class PropertyListingDraft {
     String? landmark,
     String? googleMapsLink,
     String? ownerDocName,
+    String? ownerDocPath,
     String? employeeCode,
     String? ownerName,
     String? phoneNumber,
@@ -94,7 +99,7 @@ class PropertyListingDraft {
       amenities: amenities ?? this.amenities,
       keywords: keywords ?? this.keywords,
       customKeywordInput: customKeywordInput ?? this.customKeywordInput,
-      imagePaths: imagePaths ?? this.imagePaths,
+      mediaItems: mediaItems ?? this.mediaItems,
       coverImageIndex: coverImageIndex ?? this.coverImageIndex,
       propertySize: propertySize ?? this.propertySize,
       monthlyRent: monthlyRent ?? this.monthlyRent,
@@ -108,6 +113,7 @@ class PropertyListingDraft {
       landmark: landmark ?? this.landmark,
       googleMapsLink: googleMapsLink ?? this.googleMapsLink,
       ownerDocName: ownerDocName ?? this.ownerDocName,
+      ownerDocPath: ownerDocPath ?? this.ownerDocPath,
       employeeCode: employeeCode ?? this.employeeCode,
       ownerName: ownerName ?? this.ownerName,
       phoneNumber: phoneNumber ?? this.phoneNumber,
