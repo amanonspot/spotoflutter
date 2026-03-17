@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:spoto/property_owner/screens/property_listing_flow_screen.dart';
+import 'package:spoto/property_owner/screens/property_listing_preview_screen.dart';
+import 'package:spoto/property_owner/screens/property_under_review_screen.dart';
 
 import '../../authentication/screens/allscreens.dart';
 import '../../authentication/screens/sign_in_screen.dart';
@@ -38,6 +41,21 @@ class AppRouter {
         path: SignInScreen.routeName,
         builder: (BuildContext context, GoRouterState state) =>
             const SignInScreen(),
+      ),
+      GoRoute(
+        path: PropertyListingFlowScreen.routeName,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PropertyListingFlowScreen(),
+      ),
+      GoRoute(
+        path: PropertyUnderReviewScreen.routeName,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PropertyUnderReviewScreen(),
+      ),
+      GoRoute(
+        path: PropertyListingPreviewScreen.routeName,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PropertyListingPreviewScreen(),
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
