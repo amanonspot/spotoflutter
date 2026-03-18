@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:spoto/property_owner/screens/owner_dashboard_screen.dart';
 
 class UserHomeScreen extends StatelessWidget {
   static const String routeName = '/userHome';
@@ -40,9 +41,7 @@ class OrganizerTab1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text('Organizer Dashboard Screen'),
-    );
+    return const OwnerDashboardScreen();
   }
 }
 

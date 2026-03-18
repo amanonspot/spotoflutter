@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spoto/authentication/app_cubit.dart';
 import 'package:spoto/authentication/bloc/auth_cubit.dart';
 import 'package:spoto/core/routing/routing.dart';
+import 'package:spoto/property_owner/cubit/property_owner_cubit.dart';
 import 'package:spoto/utils/theme.dart';
 
 class MyApp extends StatefulWidget {
@@ -24,8 +25,7 @@ class _MyAppState extends State<MyApp> {
           providers: [
             BlocProvider(create: (context) => AuthCubit()),
             BlocProvider(create: (context) => AppCubit()),
-          
-           
+            BlocProvider(create: (context) => PropertyOwnerCubit()),
           ],
            child: MaterialApp.router(
              debugShowCheckedModeBanner: false,

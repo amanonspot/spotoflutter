@@ -1,20 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/network/api_client.dart';
+import '../../core/security/action_throttle.dart';
+import '../../core/security/secure_token_store.dart';
 import '../core/authservice.dart';
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthService authService = AuthService();
-  String? localphone;
-
-  AuthCubit() : super(AuthInitialState()) {
+  AuthCubit({
+    AuthService? authService,
+    SecureTokenStore? tokenStore,
+    ActionThrottle? otpSendThrottle,
+    ActionThrottle? otpVerifyThrottle,
+  })  : authService = authService ?? AuthService(),
+        _tokenStore = tokenStore ?? SecureTokenStore(),
+        _otpSendThrottle =
+            otpSendThrottle ??
+                ActionThrottle(
+                  cooldown: const Duration(seconds: 20),
+                  maxAttempts: 5,
+                  attemptWindow: const Duration(minutes: 5),
+                ),
+        _otpVerifyThrottle =
+            otpVerifyThrottle ??
+                ActionThrottle(
+                  cooldown: const Duration(seconds: 4),
+                  maxAttempts: 8,
+                  attemptWindow: const Duration(minutes: 5),
+                ),
+        super(AuthInitialState()) {
     _checkUserId();
   }
-  Future<void> _checkUserId() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? userId = prefs.getString('userId');
 
+  final AuthService authService;
+  final SecureTokenStore _tokenStore;
+  final ActionThrottle _otpSendThrottle;
+  final ActionThrottle _otpVerifyThrottle;
+  String? localphone;
+
+  void _checkUserId() {
     // if (userId != null && userId.isNotEmpty) {
     //   User? currentUser = _auth.currentUser;
     //   if (currentUser != null && currentUser.uid == userId) {
@@ -27,14 +52,28 @@ class AuthCubit extends Cubit<AuthState> {
     // }
   }
 
-  String? _verificationId;
-
   void sendOTP(String phone) async {
+    final throttle = _otpSendThrottle.registerAction('otp_send');
+    if (!throttle.allowed) {
+      emit(
+        AuthErrorState(
+          throttle.blockType == ThrottleBlockType.lockout
+              ? 'Too many OTP requests. Please wait a minute.'
+              : 'Please wait ${throttle.retryAfter.inSeconds}s before requesting OTP again.',
+        ),
+      );
+      return;
+    }
+
     emit(AuthLoadingState());
     try {
-      String otp = await authService.sendOtp(phone);
+      await authService.sendOtp(phone);
       emit(AuthCodeSentState());
-    } catch (e) {
+    } on ApiException catch (e) {
+      emit(AuthErrorState(e.message));
+      emit(AuthCodeSentErrorState());
+    } catch (_) {
+      emit(AuthErrorState('Unable to send OTP.'));
       emit(AuthCodeSentErrorState());
     }
   }
@@ -60,12 +99,27 @@ class AuthCubit extends Cubit<AuthState> {
   // }
 
   void verifyOTP(String otp) async {
+    final throttle = _otpVerifyThrottle.registerAction('otp_verify');
+    if (!throttle.allowed) {
+      emit(
+        AuthErrorState(
+          throttle.blockType == ThrottleBlockType.lockout
+              ? 'Too many attempts. Try again later.'
+              : 'Please wait ${throttle.retryAfter.inSeconds}s before trying again.',
+        ),
+      );
+      return;
+    }
+
     emit(AuthLoadingState());
     try {
-      String token = await authService.verifyOtp(otp);
+      final token = await authService.verifyOtp(otp);
+      await _tokenStore.writeToken(token);
       emit(AuthCodeVerifiedState());
-    } catch (e) {
-      emit(AuthErrorState(''));
+    } on ApiException catch (e) {
+      emit(AuthErrorState(e.message));
+    } catch (_) {
+      emit(AuthErrorState('Verification failed.'));
     }
   }
 
@@ -179,17 +233,16 @@ class AuthCubit extends Cubit<AuthState> {
   void logOut() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.clear();
+    await _tokenStore.clearToken();
     // await _auth.signOut();
     emit(AuthLoggedOutState());
   }
 
   Future<void> storeToken(String token) async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('token', token);
+    await _tokenStore.writeToken(token);
   }
 
   Future<String?> getToken() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString('token');
+    return _tokenStore.readToken();
   }
 }

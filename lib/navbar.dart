@@ -1,23 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:glassmorphism/glassmorphism.dart';
-
-import 'authentication/app_cubit.dart';
-import 'authentication/screens/allscreens.dart';
-import 'tabs/tab1.dart';
-import 'tabs/tab2.dart';
-import 'tabs/tab3.dart';
-import 'tabs/tab4.dart';
-import 'utils/theme.dart';
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:glassmorphism/glassmorphism.dart';
 
 import 'authentication/app_cubit.dart';
 import 'authentication/screens/allscreens.dart';
@@ -194,7 +180,7 @@ class _ScaffoldWithCustomNavBarState extends State<ScaffoldWithCustomNavBar> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  'Create Event ',
+                  'List Property ',
                   style: CustomTheme.theme.textTheme.labelLarge
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
@@ -233,7 +219,7 @@ class _ScaffoldWithCustomNavBarState extends State<ScaffoldWithCustomNavBar> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  'Events ',
+                  'Properties ',
                   style: CustomTheme.theme.textTheme.labelLarge
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
